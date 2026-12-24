@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Движение Первых — Правохеттинская школа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --red: #E11E24;
+      --red-dark: #B9151A;
+      --red-soft: #FEF2F2;
+      --dark: #0F172A;
+      --slate: #475569;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --surface: #F8FAFC;
+      --white: #FFFFFF;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; max-width: 100%; overflow-x: clip; }
+    body { margin: 0; font-family: var(--font-body); color: var(--dark); background-color: var(--white); line-height: 1.55; max-width: 100%; overflow-x: clip; }
+    img, svg { display: block; max-width: 100%; }
+    .container-app { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 12px; }
+    @media (min-width: 480px) { .container-app { padding: 0 20px; } }
+    @media (min-width: 768px) { .container-app { padding: 0 32px; } }
+    .site-header { position: sticky; top: 0; z-index: 60; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 8px; max-width: 100%; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; overflow: hidden; }
+    .brand-badge { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 7px 12px; background: var(--red); color: var(--white); font-family: var(--font-display); font-weight: 900; font-size: 12px; letter-spacing: 0.05em; border-radius: 10px; border: none; cursor: pointer; box-shadow: 0 4px 12px rgba(225, 30, 36, 0.28); transition: transform var(--transition), background var(--transition), box-shadow var(--transition); user-select: none; -webkit-tap-highlight-color: transparent; }
+    .brand-badge:hover { background: var(--red-dark); }
+    .brand-badge:active { transform: scale(0.95); }
+    .brand-text { display: none; flex-direction: column; line-height: 1.15; min-width: 0; cursor: pointer; }
+    .brand-text strong { font-size: 14px; font-weight: 800; color: var(--dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-text span { font-size: 11px; font-weight: 600; color: var(--slate); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @media (min-width: 560px) { .brand-text { display: flex; } }
+    .nav-links { display: none; align-items: center; gap: 20px; flex-shrink: 0; }
+    @media (min-width: 960px) { .nav-links { display: flex; } }
+    .nav-links a { font-size: 14px; font-weight: 700; color: var(--slate); text-decoration: none; white-space: nowrap; transition: color var(--transition); cursor: pointer; }
+    .nav-links a:hover, .nav-links a.active { color: var(--red); }
+    .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .kiosk-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 11px; background: var(--red); color: var(--white); border: none; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; box-shadow: 0 4px 12px rgba(225, 30, 36, 0.28); transition: transform var(--transition), background var(--transition); }
+    .kiosk-btn:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .kiosk-dot { width: 8px; height: 8px; border-radius: 999px; background: #FFFFFF; flex-shrink: 0; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35); }
+    .kiosk-label-full { display: none; }
+    @media (min-width: 480px) { .kiosk-btn { padding: 8px 14px; font-size: 13px; } .kiosk-label-short { display: none; } .kiosk-label-full { display: inline; } }
+    .hamburger-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--white); color: var(--dark); cursor: pointer; flex-shrink: 0; transition: border-color var(--transition), background var(--transition); }
+    .hamburger-btn:hover { border-color: var(--red); background: var(--red-soft); }
+    @media (min-width: 960px) { .hamburger-btn { display: none; } }
+    .mobile-menu { display: none; flex-direction: column; gap: 6px; padding: 12px 12px 16px; border-top: 1px solid var(--border); background: var(--white); }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { padding: 11px 14px; border-radius: 12px; font-size: 15px; font-weight: 700; color: var(--dark); text-decoration: none; background: var(--surface); transition: background var(--transition), color var(--transition); }
+    .mobile-menu a:hover, .mobile-menu a.active { background: var(--red-soft); color: var(--red); }
+    .mobile-school-info { padding: 8px 14px 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
+    @keyframes shake1 { 0%, 100% { transform: translateX(0) rotate(0deg); } 25% { transform: translateX(-2px) rotate(-2deg); } 75% { transform: translateX(2px) rotate(2deg); } }
+    @keyframes shake2 { 0%, 100% { transform: translateX(0) rotate(0deg); } 20% { transform: translateX(-4px) rotate(-4deg); } 50% { transform: translateX(4px) rotate(4deg); } 80% { transform: translateX(-2px) rotate(-2deg); } }
+    @keyframes shake3 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 20% { transform: translateX(-6px) rotate(-6deg) scale(1.04); } 45% { transform: translateX(6px) rotate(6deg) scale(1.04); } 70% { transform: translateX(-4px) rotate(-4deg) scale(1.02); } }
+    @keyframes shake4 { 0%, 100% { transform: translateX(0) rotate(0deg) scale(1); } 15% { transform: translateX(-8px) rotate(-8deg) scale(1.08); } 35% { transform: translateX(8px) rotate(8deg) scale(1.08); } 55% { transform: translateX(-7px) rotate(-6deg) scale(1.06); } 75% { transform: translateX(7px) rotate(6deg) scale(1.05); } }
+    @keyframes shake5 { 0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); } 15% { transform: translate(-10px, -2px) rotate(-10deg) scale(1.12); } 30% { transform: translate(10px, 2px) rotate(10deg) scale(1.14); } 45% { transform: translate(-8px, 3px) rotate(-8deg) scale(1.1); } 60% { transform: translate(8px, -2px) rotate(8deg) scale(1.12); } 80% { transform: translate(-5px, 1px) rotate(-5deg) scale(1.06); } }
+    @keyframes redPulse { 0% { box-shadow: 0 0 0 0 rgba(225, 30, 36, 0.7); } 100% { box-shadow: 0 0 0 18px rgba(225, 30, 36, 0); } }
+    .shake-1 { animation: shake1 0.25s ease, redPulse 0.45s ease; }
+    .shake-2 { animation: shake2 0.28s ease, redPulse 0.45s ease; }
+    .shake-3 { animation: shake3 0.32s ease, redPulse 0.5s ease; }
+    .shake-4 { animation: shake4 0.36s ease, redPulse 0.55s ease; }
+    .shake-5 { animation: shake5 0.42s ease, redPulse 0.65s ease; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 14px; font-size: 14px; font-weight: 800; text-decoration: none; cursor: pointer; border: 1.5px solid transparent; transition: all var(--transition); white-space: nowrap; }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 10px; }
+    .btn-primary { background: var(--red); color: var(--white); box-shadow: 0 8px 20px rgba(225, 30, 36, 0.25); }
+    .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .btn-outline { background: var(--white); color: var(--dark); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--red); color: var(--red); background: var(--red-soft); }
+    .btn-dark { background: var(--dark); color: var(--white); }
+    .btn-dark:hover { background: #1E293B; transform: translateY(-1px); }
+    .hero-section { background: radial-gradient(circle at 12% 10%, rgba(225, 30, 36, 0.12), transparent 36%), radial-gradient(circle at 88% 20%, rgba(15, 23, 42, 0.06), transparent 38%), linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%); padding: 40px 0 48px; border-bottom: 1px solid var(--border); }
+    @media (min-width: 768px) { .hero-section { padding: 64px 0 72px; } }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+    @media (min-width: 960px) { .hero-grid { grid-template-columns: 1.18fr 0.82fr; gap: 44px; } }
+    .hero-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: var(--red-soft); border: 1px solid rgba(225, 30, 36, 0.22); color: var(--red); font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 18px; }
+    .hero-title { font-family: var(--font-display); font-size: clamp(2.1rem, 7.5vw, 4.1rem); font-weight: 900; line-height: 0.98; letter-spacing: -0.03em; margin: 0 0 16px; color: var(--dark); }
+    .hero-title span { color: var(--red); display: block; }
+    .hero-subtitle { font-size: 15px; color: var(--slate); max-width: 560px; margin: 0 0 24px; }
+    @media (min-width: 768px) { .hero-subtitle { font-size: 17px; } }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-card { background: linear-gradient(155deg, #2A0910 0%, #0F172A 62%, #0F172A 100%); color: var(--white); border-radius: 24px; padding: 24px; box-shadow: 0 20px 44px rgba(15, 23, 42, 0.18); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .hero-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .hero-card-label { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #CBD5E1; text-transform: uppercase; }
+    .hero-card-badge { padding: 5px 10px; background: var(--red); color: var(--white); border-radius: 8px; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; }
+    .hero-card-big { font-size: 46px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .hero-card-desc { font-size: 14px; color: #CBD5E1; margin: 0 0 20px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .hero-stat-box { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 14px; padding: 12px 10px; text-align: center; }
+    .hero-stat-num { font-size: 20px; font-weight: 900; color: var(--white); line-height: 1.1; }
+    .hero-stat-txt { font-size: 11px; color: #CBD5E1; margin-top: 2px; font-weight: 600; }
+    .section { padding: 48px 0; }
+    @media (min-width: 768px) { .section { padding: 68px 0; } }
+    .section-alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+    .section-tag { display: inline-flex; align-self: flex-start; padding: 5px 12px; border-radius: 999px; background: var(--red-soft); color: var(--red); font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+    .section-title { font-size: clamp(1.6rem, 4vw, 2.3rem); font-weight: 900; letter-spacing: -0.025em; margin: 0; color: var(--dark); }
+    .section-desc { font-size: 15px; color: var(--slate); margin: 0; max-width: 680px; }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tab-btn { padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--white); color: var(--slate); font-size: 13px; font-weight: 700; cursor: pointer; transition: all var(--transition); }
+    .tab-btn:hover { border-color: var(--red); color: var(--red); }
+    .tab-btn.active { background: var(--red); border-color: var(--red); color: var(--white); box-shadow: 0 4px 12px rgba(225, 30, 36, 0.24); }
+    .cards-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 640px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .cards-grid { grid-template-columns: repeat(3, 1fr); } }
+    .stand-card { display: flex; flex-direction: column; background: var(--white); border: 1.5px solid var(--border); border-radius: 20px; padding: 20px; transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition); cursor: pointer; }
+    .stand-card:hover { transform: translateY(-3px); border-color: rgba(225, 30, 36, 0.4); box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08); }
+    .card-code { display: inline-flex; align-self: flex-start; padding: 4px 10px; border-radius: 8px; background: var(--red-soft); color: var(--red); font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+    .card-title { font-size: 19px; font-weight: 900; letter-spacing: -0.02em; color: var(--dark); margin: 12px 0 4px; }
+    .card-subtitle { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 14px; }
+    .card-list { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-list li { font-size: 13px; color: var(--slate); line-height: 1.45; padding-left: 14px; position: relative; }
+    .card-list li::before { content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; border-radius: 999px; background: var(--red); }
+    .card-list li strong { color: var(--dark); font-weight: 800; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; font-weight: 800; color: var(--red); }
+    .spa-view { display: none; }
+    .spa-view.active { display: block; }
+    .p-hero { background: linear-gradient(155deg, #0F172A 0%, #1E293B 100%); color: var(--white); padding: 36px 0 44px; }
+    .p-hero-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .p-back-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.1); color: var(--white); font-size: 13px; font-weight: 700; border: 1px solid rgba(255, 255, 255, 0.16); cursor: pointer; transition: background var(--transition); }
+    .p-back-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .p-stats-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .p-stat-pill { padding: 8px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12); font-size: 13px; font-weight: 700; color: #E2E8F0; }
+    .p-stat-pill strong { color: #FFFFFF; font-weight: 900; }
+    .p-controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+    .p-search-input { width: 100%; max-width: 440px; padding: 12px 16px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--white); color: var(--dark); font-size: 14px; font-weight: 500; outline: none; transition: border-color var(--transition), box-shadow var(--transition); }
+    .p-search-input:focus { border-color: var(--red); box-shadow: 0 0 0 4px rgba(225, 30, 36, 0.1); }
+    .p-controls-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--slate); margin-bottom: 12px; }
+    .p-toolbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; }
+    .participants-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 640px) { .participants-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1080px) { .participants-grid { grid-template-columns: repeat(3, 1fr); } }
+    .p-card { display: flex; flex-direction: column; background: var(--white); border: 1.5px solid var(--border); border-radius: 22px; overflow: hidden; transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition); }
+    .p-card:hover { transform: translateY(-3px); border-color: rgba(225, 30, 36, 0.38); box-shadow: 0 16px 34px rgba(15, 23, 42, 0.09); }
+    .p-photo-wrap { position: relative; width: 100%; aspect-ratio: 4 / 5; min-height: 300px; max-height: 410px; background: #0F172A; overflow: hidden; }
+    .p-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transition: transform 0.35s ease; }
+    .p-card:hover .p-photo-wrap img { transform: scale(1.03); }
+    .p-avatar-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #E11E24 0%, #0F172A 100%); color: #FFFFFF; font-size: 52px; font-weight: 900; letter-spacing: -0.03em; }
+    .p-leader-badge { position: absolute; top: 12px; left: 12px; padding: 5px 11px; border-radius: 999px; background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(8px); color: #FFFFFF; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; border: 1px solid rgba(255, 255, 255, 0.16); }
+    .p-card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .p-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .p-name { font-size: 18px; font-weight: 900; color: var(--dark); margin: 0; line-height: 1.2; }
+    .p-grade { padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 11px; font-weight: 700; color: var(--slate); white-space: nowrap; flex-shrink: 0; }
+    .p-role-line { font-size: 13px; font-weight: 800; color: var(--red); }
+    .p-bio { font-size: 13px; color: var(--slate); line-height: 1.5; margin: 0; flex: 1; }
+    .p-card-actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 12px; border-top: 1px solid var(--border); margin-top: 6px; }
+    .p-action-btn { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--dark); font-size: 12px; font-weight: 700; cursor: pointer; transition: all var(--transition); }
+    .p-action-btn:hover { border-color: var(--red); color: var(--red); background: var(--red-soft); }
+    .p-action-btn.danger:hover { border-color: #DC2626; color: #DC2626; background: #FEF2F2; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; background: var(--white); border-radius: 24px; padding: 24px; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35); border: 1px solid var(--border); }
+    .modal-box-dark { background: #0F172A; color: #FFFFFF; border: 2px solid var(--red); box-shadow: 0 0 40px rgba(225, 30, 36, 0.35); }
+    .form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-field label { font-size: 13px; font-weight: 700; color: var(--dark); }
+    .form-field input, .form-field select, .form-field textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--border); font-size: 14px; font-family: inherit; outline: none; background: var(--white); color: var(--dark); }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--red); }
+    .kiosk-overlay { position: fixed; inset: 0; z-index: 120; background: rgba(15, 23, 42, 0.52); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #FFFFFF; display: none; flex-direction: column; justify-content: space-between; padding: 20px; }
+    .kiosk-overlay.open { display: flex; }
+    .kiosk-slide-box { width: 100%; max-width: 900px; margin: 0 auto; background: rgba(15, 23, 42, 0.86); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 28px; padding: 28px; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45); }
+    @media (min-width: 768px) { .kiosk-slide-box { padding: 44px; } }
+    .admin-only { display: none !important; }
+    body.is-admin .admin-only { display: inline-flex !important; }
+    body.is-admin .p-card-actions.admin-only { display: flex !important; }
+    .admin-footer-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.08); color: #CBD5E1; font-size: 12px; font-weight: 700; cursor: pointer; transition: all var(--transition); }
+    .admin-footer-btn:hover { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+    body.is-admin .admin-footer-btn { background: var(--red); border-color: var(--red); color: #FFFFFF; }
+    .site-footer { background: var(--dark); color: #CBD5E1; padding: 40px 0; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container-app nav-inner">
+      <div class="brand">
+        <button id="firstEasterBtn" class="brand-badge" type="button" aria-label="Движение Первых">ПЕРВЫЕ</button>
+        <div class="brand-text" onclick="navigateTo('home')">
+          <strong>Правохеттинская школа</strong>
+          <span>Надымский район · Ямал</span>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a data-nav="home" onclick="navigateTo('home')">Главная</a>
+        <a href="#cards" onclick="navigateToSection('cards')">14 разделов</a>
+        <a data-nav="participants" onclick="navigateTo('participants')">Участники</a>
+        <a href="#checklist" onclick="navigateToSection('checklist')">Новичку</a>
+        <a href="#ideas" onclick="navigateToSection('ideas')">Банк идей</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="kiosk-btn" type="button" onclick="openKiosk()">
+          <span class="kiosk-dot"></span>
+          <span class="kiosk-label-short">Стенд</span>
+          <span class="kiosk-label-full">Режим стенда</span>
+        </button>
+        <button id="menuToggleBtn" class="hamburger-btn" type="button" aria-label="Меню">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="mobile-menu">
+      <div class="mobile-school-info">Правохеттинская школа · Надымский район · Ямал</div>
+      <a data-nav="home" onclick="navigateTo('home'); closeMobileMenu();">Главная</a>
+      <a href="#cards" onclick="navigateToSection('cards'); closeMobileMenu();">14 разделов стенда</a>
+      <a data-nav="participants" onclick="navigateTo('participants'); closeMobileMenu();">Участники (8)</a>
+      <a href="#checklist" onclick="navigateToSection('checklist'); closeMobileMenu();">Чек-лист новичка</a>
+      <a href="#ideas" onclick="navigateToSection('ideas'); closeMobileMenu();">Банк идей</a>
+    </div>
+  </header>
+  <main id="view-home" class="spa-view active">
+    <section class="hero-section">
+      <div class="container-app hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span style="width:7px;height:7px;border-radius:999px;background:var(--red);"></span>
+            Правохеттинская школа · Надымский район · Ямал
+          </div>
+          <h1 class="hero-title">
+            ДВИЖЕНИЕ <span>ПЕРВЫХ</span>
+          </h1>
+          <p class="hero-subtitle">
+            Официальный цифровой стенд первичного отделения нашей школы. Все 14 разделов, команда актива, актуальные события, чек-лист новичка и банк идей — в одном удобном месте.
+          </p>
+          <div class="hero-buttons">
+            <a href="#cards" class="btn btn-primary">Открыть 14 карточек →</a>
+            <button type="button" class="btn btn-dark" onclick="navigateTo('participants')">Наша команда</button>
+            <a href="#checklist" class="btn btn-outline">Стать Первым</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-top">
+            <span class="hero-card-label">Штаб первички</span>
+            <span class="hero-card-badge">ЯМАЛ</span>
+          </div>
+          <div class="hero-card-big">24/7</div>
+          <p class="hero-card-desc">
+            Будь в курсе всех движух, поездок, конкурсов и проектов школы. Без спама — только реальные дела.
+          </p>
+          <div class="hero-stats">
+            <div class="hero-stat-box">
+              <div class="hero-stat-num">14</div>
+              <div class="hero-stat-txt">Разделов</div>
+            </div>
+            <div class="hero-stat-box">
+              <div class="hero-stat-num">12</div>
+              <div class="hero-stat-txt">Треков</div>
+            </div>
+            <div class="hero-stat-box">
+              <div class="hero-stat-num" id="heroParticipantsCount">8</div>
+              <div class="hero-stat-txt">Активистов</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="cards" class="section">
+      <div class="container-app">
+        <div class="section-head">
+          <span class="section-tag">Цифровой стенд</span>
+          <h2 class="section-title">Все 14 разделов первичного отделения</h2>
+          <p class="section-desc">Выбирай категорию или нажимай на любую карточку, чтобы открыть её в полноэкранном режиме.</p>
+        </div>
+        <div id="standFilters" class="filter-tabs"></div>
+        <div id="standCardsGrid" class="cards-grid"></div>
+      </div>
+    </section>
+    <section id="checklist" class="section section-alt">
+      <div class="container-app">
+        <div class="section-head">
+          <span class="section-tag">Старт</span>
+          <h2 class="section-title">Чек-лист новичка Первых</h2>
+          <p class="section-desc">Отмечай выполненные шаги — всё сохраняется локально в твоём браузере.</p>
+        </div>
+        <div style="background:var(--white);border:1.5px solid var(--border);border-radius:24px;padding:24px;max-width:720px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:14px;font-weight:800;">
+            <span>Твой прогресс</span>
+            <span id="checklistPercent" style="color:var(--red);">0%</span>
+          </div>
+          <div style="height:10px;background:var(--surface);border-radius:999px;overflow:hidden;margin-bottom:20px;border:1px solid var(--border);">
+            <div id="checklistBar" style="height:100%;width:0%;background:var(--red);transition:width 0.3s ease;"></div>
+          </div>
+          <div id="checklistItems" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+      </div>
+    </section>
+    <section id="ideas" class="section">
+      <div class="container-app">
+        <div class="section-head">
+          <span class="section-tag">Самоуправление</span>
+          <h2 class="section-title">Банк идей и голосование</h2>
+          <p class="section-desc">Предлагай мероприятия, квизы или акции для Правохеттинской школы и голосуй за лучшие инициативы. Всё сохраняется локально.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr;gap:24px;align-items:start;">
+          <form id="ideaForm" style="background:var(--surface);border:1.5px solid var(--border);border-radius:24px;padding:24px;max-width:640px;">
+            <div class="form-field">
+              <label for="ideaTitle">Твоя идея</label>
+              <input id="ideaTitle" type="text" placeholder="Например: Турнир по настольным играм на перемене" required />
+            </div>
+            <div class="form-field">
+              <label for="ideaAuthor">Имя и класс</label>
+              <input id="ideaAuthor" type="text" placeholder="Например: Артём, 7А" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Отправить в банк идей</button>
+          </form>
+          <div id="ideasList" style="display:grid;grid-template-columns:1fr;gap:12px;max-width:640px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <section id="view-participants" class="spa-view">
+    <div class="p-hero">
+      <div class="container-app">
+        <div class="p-hero-top">
+          <button type="button" class="p-back-btn" onclick="navigateTo('home')">← На главную</button>
+          <div class="p-stats-row">
+            <div class="p-stat-pill">Всего: <strong id="pTotalCount">8</strong></div>
+            <div class="p-stat-pill">Лидеров: <strong id="pLeaderCount">2</strong></div>
+          </div>
+        </div>
+        <h1 style="font-size:clamp(2rem,5vw,3rem);font-weight:900;margin:0 0 10px;letter-spacing:-0.03em;">Актив школы в лицах</h1>
+        <p style="font-size:15px;color:#CBD5E1;max-width:640px;margin:0;">
+          Команда первичного отделения «Движение Первых» Правохеттинской школы. Здесь можно искать ребят, фильтровать по направлениям, добавлять участников и менять фотографии. Всё сохраняется локально.
+        </p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="container-app">
+        <div class="p-controls">
+          <input id="pSearchInput" class="p-search-input" type="search" placeholder="Поиск по имени, классу или роли..." />
+          <div id="pDirectionFilters" class="filter-tabs"></div>
+        </div>
+        <div class="p-controls-meta">
+          <span id="pShownCount">Показано: 8</span>
+          <span>Активный состав нашего отделения · Всё сохраняется локально</span>
+        </div>
+        <div class="p-toolbar-actions">
+          <button type="button" class="btn btn-primary btn-sm admin-only" onclick="openParticipantModal()">+ Добавить участника</button>
+          <button type="button" class="btn btn-outline btn-sm admin-only" onclick="exportParticipantsJson()">Экспорт JSON</button>
+          <button type="button" class="btn btn-outline btn-sm admin-only" onclick="document.getElementById('importJsonInput').click()">Импорт JSON</button>
+          <button type="button" class="btn btn-outline btn-sm admin-only" onclick="copyConfigCode()">Копировать код для сайта</button>
+          <button type="button" class="btn btn-outline btn-sm admin-only" onclick="resetParticipants()">Сбросить список</button>
+          <input id="importJsonInput" type="file" accept=".json,application/json" style="display:none;" />
+          <input id="quickPhotoInput" type="file" accept="image/*" style="display:none;" />
+        </div>
+        <div id="participantsGrid" class="participants-grid"></div>
+      </div>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="container-app" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+      <div>
+        <strong style="color:#FFFFFF;">Движение Первых · Правохеттинская школа</strong>
+        <div style="margin-top:4px;color:#94A3B8;">Надымский район · Ямало-Ненецкий автономный округ</div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+        <a href="https://vk.com/hettaschool" target="_blank" rel="noopener" style="color:#FFFFFF;font-weight:700;text-decoration:none;">ВК ↗</a>
+        <a href="https://t.me/hettapervyh" target="_blank" rel="noopener" style="color:#FFFFFF;font-weight:700;text-decoration:none;">Telegram ↗</a>
+        <a href="https://будьвдвижении.рф" target="_blank" rel="noopener" style="color:#FFFFFF;font-weight:700;text-decoration:none;">будьвдвижении.рф ↗</a>
+        <a href="#participants" onclick="navigateTo('participants')" style="color:#FFFFFF;font-weight:700;text-decoration:none;">Участники</a>
+        <button id="adminFooterBtn" type="button" class="admin-footer-btn" onclick="openAdminModal()">🔒 Администратор</button>
+      </div>
+    </div>
+  </footer>
+  <div id="easterModal" class="modal-backdrop" onclick="if(event.target===this) closeEasterModal()">
+    <div class="modal-box modal-box-dark">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <span style="padding:5px 12px;border-radius:999px;background:var(--red);font-size:11px;font-weight:900;letter-spacing:0.06em;">СЕКРЕТКА 5/5</span>
+        <button type="button" onclick="closeEasterModal()" style="padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.1);color:#fff;font-weight:700;cursor:pointer;">Закрыть ×</button>
+      </div>
+      <h3 style="font-size:26px;font-weight:900;margin:0 0 14px;">Ты нашёл зайца!</h3>
+      <div style="border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,0.14);background:#1E293B;">
+        <img src="19700.webp" alt="Заяц-пасхалка" style="width:100%;max-height:60vh;object-fit:contain;margin:0 auto;" />
+      </div>
+    </div>
+  </div>
+  <div id="participantModal" class="modal-backdrop" onclick="if(event.target===this) closeParticipantModal()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+        <h3 id="pModalTitle" style="font-size:20px;font-weight:900;margin:0;">Добавить участника</h3>
+        <button type="button" onclick="closeParticipantModal()" style="border:none;background:none;font-size:22px;cursor:pointer;color:var(--slate);">×</button>
+      </div>
+      <form id="participantForm">
+        <input id="pEditId" type="hidden" />
+        <div class="form-field">
+          <label for="pInputName">Имя *</label>
+          <input id="pInputName" type="text" required placeholder="Например: Анжелика" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="form-field">
+            <label for="pInputGrade">Класс *</label>
+            <input id="pInputGrade" type="text" required placeholder="8 класс" />
+          </div>
+          <div class="form-field">
+            <label for="pInputDirection">Направление *</label>
+            <select id="pInputDirection" required>
+              <option value="Совет Первых">Совет Первых</option>
+              <option value="Медиа">Медиа</option>
+              <option value="Спорт">Спорт</option>
+              <option value="Волонтёрство">Волонтёрство</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="pInputRole">Роль *</label>
+          <input id="pInputRole" type="text" required placeholder="Председатель / Медиацентр / Эколог" />
+        </div>
+        <div class="form-field">
+          <label for="pInputBio">Краткое описание</label>
+          <textarea id="pInputBio" rows="2" placeholder="Чем занимается в первичке"></textarea>
+        </div>
+        <div class="form-field">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+            <input id="pInputLeader" type="checkbox" style="width:auto;" />
+            Отметить значком «Лидер»
+          </label>
+        </div>
+        <div class="form-field">
+          <label for="pInputPhotoFile">Загрузить фото с устройства (сжимается автоматически)</label>
+          <input id="pInputPhotoFile" type="file" accept="image/*" />
+          <div id="pPhotoPreviewWrap" style="display:none;margin-top:8px;align-items:center;gap:12px;">
+            <img id="pPhotoPreview" src="" alt="Предпросмотр" style="width:72px;height:90px;object-fit:cover;object-position:50% 18%;border-radius:10px;border:1px solid var(--border);" />
+            <button type="button" class="p-action-btn danger" onclick="clearModalPhoto()">Убрать фото</button>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeParticipantModal()">Отмена</button>
+          <button type="submit" class="btn btn-primary btn-sm">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div id="adminModal" class="modal-backdrop" onclick="if(event.target===this) closeAdminModal()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 id="adminModalTitle" style="font-size:20px;font-weight:900;margin:0;">Панель администратора</h3>
+        <button type="button" onclick="closeAdminModal()" style="border:none;background:none;font-size:22px;cursor:pointer;color:var(--slate);">×</button>
+      </div>
+      <form id="adminLoginForm">
+        <div class="form-field">
+          <label for="adminLoginPass">Введи пароль администратора</label>
+          <input id="adminLoginPass" type="password" required placeholder="Пароль" />
+        </div>
+        <div id="adminLoginError" style="color:#DC2626;font-size:13px;font-weight:700;margin-bottom:10px;display:none;"></div>
+        <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">Войти</button>
+      </form>
+      <div id="adminPanelActive" style="display:none;">
+        <p style="font-size:14px;color:var(--slate);margin:0 0 16px;">
+          Режим администратора <strong>включён</strong>. Теперь на странице «Участники» доступны все кнопки добавления, изменения и удаления.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="navigateTo('participants'); closeAdminModal();">Перейти к участникам</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="logoutAdmin()">Выйти из режима</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="kioskOverlay" class="kiosk-overlay" onclick="if(event.target===this) closeKiosk()">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <span id="kioskCounter" style="font-size:13px;font-weight:800;color:#FFFFFF;text-shadow:0 1px 4px rgba(0,0,0,0.4);">1 / 14</span>
+      <div style="display:flex;gap:8px;">
+        <button id="kioskAutoBtn" type="button" class="btn btn-sm" style="background:rgba(15,23,42,0.7);color:#fff;border:1px solid rgba(255,255,255,0.2);" onclick="toggleKioskAuto()">Авто: Выкл</button>
+        <button type="button" class="btn btn-sm btn-primary" onclick="closeKiosk()">Закрыть ×</button>
+      </div>
+    </div>
+    <div id="kioskSlideContent" class="kiosk-slide-box"></div>
+    <div style="display:flex;justify-content:center;gap:12px;">
+      <button type="button" class="btn btn-sm" style="background:rgba(15,23,42,0.7);color:#fff;border:1px solid rgba(255,255,255,0.2);" onclick="prevKioskSlide()">← Назад</button>
+      <button type="button" class="btn btn-sm btn-primary" onclick="nextKioskSlide()">Далее →</button>
+    </div>
+  </div>
+  <script>
+    const ADMIN_PASSWORD = "ajazz";
+    const SITE_CONFIG = {
+      links: { vk: "https://vk.com/hettaschool", telegram: "https://t.me/hettapervyh", portal: "https://будьвдвижении.рф" },
+      STAND_CARDS: [
+        { code: "01 / СВЯЗЬ", cat: "Штаб", title: "Мы на связи 24/7", subtitle: "Штаб первички Правохеттинской школы", points: ["<b>01 Штаб в школе:</b> Кабинет педагога-организатора на перемене.", "<b>02 Онлайн-центр:</b> Афиши, фото и опросы в группе ВК и Telegram.", "<b>03 Без спама:</b> Только реальные движухи, поездки и конкурсы."], cta: "Чат ВК и Telegram" },
+        { code: "02 / ТАЙМИНГ", cat: "Штаб", title: "Календарь Первых", subtitle: "Главные события месяца и недели", points: ["<b>01 Понедельник:</b> Сбор Совета Первых школы — планируем неделю.", "<b>02 Всероссийские акции:</b> Участвуем в федеральных проектах каждый месяц.", "<b>03 Кармашек афиши:</b> Свежое расписание смотри в кармашке справа."], cta: "Афиша на будьвдвижении.рф" },
+        { code: "03 / ДНК ДВИЖЕНИЯ", cat: "Ценности", title: "Ценности и 12 треков", subtitle: "Выбирай направление и прокачивайся", points: ["<b>01 Фундамент:</b> Дружба, патриотизм, добро, труд и память.", "<b>02 12 направлений:</b> Медиа, наука, спорт, волонтёрство, туризм, IT.", "<b>03 Автор проекта:</b> Не просто зритель — создавай свои события."], cta: "Все 12 треков" },
+        { code: "04 / ПАМЯТЬ", cat: "Ценности", title: "Гордимся и помним", subtitle: "Связь поколений и история Ямала", points: ["<b>01 Хранители истории:</b> Изучаем прошлое Надымского района и посёлка.", "<b>02 Помощь рядом:</b> Поддерживаем ветеранов и семьи героев СВО.", "<b>03 Не «на отвали»:</b> Реальные добрые дела вместо формальных отчётов."], cta: "Проект «Хранители истории»" },
+        { code: "V01 / УЧАСТИЕ", cat: "Участие", title: "Как стать Первым", subtitle: "3 шага в команду школы", points: ["<b>01 Зайди на сайт:</b> Открой портал будьвдвижении.рф.", "<b>02 Подай заявку:</b> Укажи Правохеттинскую школу.", "<b>03 Приходи в штаб:</b> Включайся в ближайшее дело!"], cta: "будьвдвижении.рф" },
+        { code: "V02 / ЦЕННОСТИ", cat: "Ценности", title: "Наши миссии", subtitle: "Ориентиры каждого Первого", points: ["<b>01 Быть с Россией:</b> Любить родной край и знать историю.", "<b>02 Быть человеком:</b> Помогать рядом и держать слово.", "<b>03 Быть в движении:</b> Работать в команде и вести за собой."], cta: "Книга ценностей" },
+        { code: "V03 / КОМАНДА", cat: "Участие", title: "Мы Первые", subtitle: "Актив школы в лицах", points: ["<b>01 Совет Первых:</b> Лидеры классов, запускающие события.", "<b>02 Наши победы:</b> Слёты Надымского района и Ямала.", "<b>03 Фото месяца:</b> Свежие кадры в разделе «Участники»."], cta: "Открыть участников →", action: "participants" },
+        { code: "V04 / СЕМЬЯ", cat: "Участие", title: "Родные — Любимые", subtitle: "Семейный клуб нашей школы", points: ["<b>01 Вместе с семьёй:</b> Родители и старшие в нашей команде.", "<b>02 Общие традиции:</b> Походы, старты и мастер-классы.", "<b>03 Опыт и драйв:</b> Взрослые делятся опытом, дети — энергией."], cta: "Сообщество клуба" },
+        { code: "V05 / ВОЗМОЖНОСТИ", cat: "Рост", title: "Твои возможности", subtitle: "Что даёт Движение Первых", points: ["<b>01 Поездки по стране:</b> «Артек», «Океан» и форумы Ямала.", "<b>02 Гранты и баллы:</b> Поддержка идей и бонусы при поступлении.", "<b>03 Новые друзья:</b> Единомышленники со всей России."], cta: "Каталог проектов" },
+        { code: "V06 / СОБЫТИЯ", cat: "Штаб", title: "Не пропусти", subtitle: "Горячие дедлайны недели", points: ["<b>01 Акция недели:</b> Смотри афишу в кармашке ниже.", "<b>02 Сбор команды:</b> Набираем сборную на районный квиз.", "<b>03 Успей подать:</b> Сроки конкурсов по QR-коду."], cta: "Регистрация на акцию" },
+        { code: "V07 / ИНИЦИАТИВА", cat: "Рост", title: "Делай первый шаг", subtitle: "Хватит откладывать на потом", points: ["<b>01 Не «и так сойдёт»:</b> Включайся в школьную жизнь по-настоящему.", "<b>02 Своя инициатива:</b> Предложи игру на перемене или квиз.", "<b>03 Твой старт:</b> Большой проект начинается с 1 шага."], cta: "Чек-лист новичка" },
+        { code: "V08 / САМОУПРАВЛЕНИЕ", cat: "Участие", title: "Твой голос", subtitle: "Самоуправление и банк идей", points: ["<b>01 Предложи идею:</b> Кидай бланк в ящик обратной связи.", "<b>02 Голосуй:</b> Решай, каким будет следующий праздник.", "<b>03 Слышим каждого:</b> Все идеи разберёт Совет Первых."], cta: "Форма «Предложи идею»" },
+        { code: "V09 / МЕДИА", cat: "Рост", title: "Медиацентр", subtitle: "Снимай, монтируй, будь в кадре", points: ["<b>01 Репортажи:</b> Фото и клипы со всех событий школы.", "<b>02 Не «на отвали»:</b> Делаем живой контент без скуки.", "<b>03 Вступай в штаб:</b> Нужны фотографы, авторы и ведущие."], cta: "Медиаканал школы" },
+        { code: "V10 / РАЗВИТИЕ", cat: "Рост", title: "Прокачай себя", subtitle: "Навыки будущего и курсы", points: ["<b>01 Выступай ярко:</b> Ораторское искусство и защита идей.", "<b>02 Лидерство:</b> Командная работа и тайм-менеджмент.", "<b>03 Учись онлайн:</b> Тренинги доступны бесплатно."], cta: "Курсы Первых" }
+      ],
+      PARTICIPANTS: [
+        { id: 1, name: "Анжелика", grade: "8 класс", direction: "Совет Первых", role: "Председатель", bio: "Координация работы первичного отделения, план мероприятий и лидерство команды.", isLeader: true, photo: "19705.jpg" },
+        { id: 2, name: "Каролина", grade: "8 класс", direction: "Совет Первых", role: "Заместитель", bio: "Помощь в организации событий, поддержка актива и запуск школьных инициатив.", isLeader: true, photo: "19707.jpg" },
+        { id: 3, name: "Виктория", grade: "8 класс", direction: "Совет Первых", role: "Секретарь", bio: "Организация, документы, планирование и поддержка команды Совета Первых.", isLeader: false, photo: "19711.jpg" },
+        { id: 4, name: "Александра", grade: "10 класс", direction: "Медиа", role: "Медиацентр", bio: "Съёмка репортажей, монтаж клипов и создание живого контента для школы.", isLeader: false, photo: "19708.jpg" },
+        { id: 5, name: "Ярослав", grade: "7 класс", direction: "Спорт", role: "Руководитель спорта", bio: "Школьные турниры, спортивные эстафеты и активный образ жизни.", isLeader: false, photo: "19709.jpg" },
+        { id: 6, name: "Кирилл", grade: "9 класс", direction: "Волонтёрство", role: "Эколог", bio: "Экопривычки, раздельный сбор отходов и забота о природе посёлка.", isLeader: false, photo: "19706.jpg" },
+        { id: 7, name: "Варвара", grade: "9 класс", direction: "Волонтёрство", role: "Волонтёр", bio: "Акция «Поможем хвостикам», сбор корма и поддержка приюта для животных.", isLeader: false, photo: "19710.jpg" },
+        { id: 8, name: "Кирилл", grade: "7 класс", direction: "Совет Первых", role: "Глава дипломатии и международных отношений", bio: "Межклассные переговоры, дипломатические игры и международные инициативы школы.", isLeader: false, photo: "dep.jpg" }
+      ],
+      PARTICIPANT_DIRECTIONS: ["Все", "Совет Первых", "Медиа", "Спорт", "Волонтёрство"]
+    };
+    const LS_PARTICIPANTS = "pravokhetta_participants_v2";
+    const LS_CHECKLIST = "pravokhetta_checklist_v1";
+    const LS_IDEAS = "pravokhetta_ideas_v1";
+    let standCategory = "Все";
+    let pDirection = "Все";
+    let pSearch = "";
+    let quickPhotoTargetId = null;
+    let modalTempPhoto = null;
+    let kioskIndex = 0;
+    let kioskTimer = null;
+    function loadParticipants() {
+      try {
+        const raw = localStorage.getItem(LS_PARTICIPANTS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(SITE_CONFIG.PARTICIPANTS));
+    }
+    let participants = loadParticipants();
+    function saveParticipants() {
+      try { localStorage.setItem(LS_PARTICIPANTS, JSON.stringify(participants)); } catch (e) { alert("Не удалось сохранить в localStorage (возможно, слишком большие фото)."); }
+    }
+    function navigateTo(view) {
+      document.querySelectorAll(".spa-view").forEach(el => el.classList.remove("active"));
+      document.getElementById("view-" + view).classList.add("active");
+      document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("active", a.getAttribute("data-nav") === view));
+      if (view === "participants") { window.location.hash = "participants"; renderParticipants(); }
+      else if (window.location.hash === "#participants") history.replaceState(null, "", "#");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function navigateToSection(id) { navigateTo("home"); setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 60); }
+    function closeMobileMenu() { document.getElementById("mobileMenu").classList.remove("open"); }
+    document.getElementById("menuToggleBtn").addEventListener("click", () => document.getElementById("mobileMenu").classList.toggle("open"));
+    let easterClicks = 0, easterTimer = null;
+    const easterBtn = document.getElementById("firstEasterBtn");
+    easterBtn.addEventListener("click", () => {
+      easterClicks = Math.min(easterClicks + 1, 5);
+      easterBtn.classList.remove("shake-1", "shake-2", "shake-3", "shake-4", "shake-5");
+      void easterBtn.offsetWidth;
+      easterBtn.classList.add("shake-" + easterClicks);
+      if (navigator.vibrate) navigator.vibrate(25 * easterClicks);
+      clearTimeout(easterTimer);
+      if (easterClicks >= 5) { easterClicks = 0; setTimeout(() => document.getElementById("easterModal").classList.add("open"), 260); }
+      else { easterTimer = setTimeout(() => { easterClicks = 0; }, 5000); }
+    });
+    function closeEasterModal() { document.getElementById("easterModal").classList.remove("open"); }
+    function renderStand() {
+      const cats = ["Все", "Штаб", "Ценности", "Участие", "Рост"];
+      document.getElementById("standFilters").innerHTML = cats.map(c => `<button type="button" class="tab-btn ${standCategory === c ? "active" : ""}" onclick="setStandCategory('${c}')">${c}</button>`).join("");
+      const filtered = standCategory === "Все" ? SITE_CONFIG.STAND_CARDS : SITE_CONFIG.STAND_CARDS.filter(c => c.cat === standCategory);
+      document.getElementById("standCardsGrid").innerHTML = filtered.map((card) => `
+        <article class="stand-card" onclick="${card.action === "participants" ? "navigateTo('participants')" : `openKiosk(${SITE_CONFIG.STAND_CARDS.indexOf(card)})`}">
+          <span class="card-code">${card.code}</span>
+          <h3 class="card-title">${card.title}</h3>
+          <p class="card-subtitle">${card.subtitle}</p>
+          <ul class="card-list">${card.points.map(p => `<li>${p}</li>`).join("")}</ul>
+          <div class="card-footer"><span>${card.cta}</span><span>→</span></div>
+        </article>`).join("");
+    }
+    function setStandCategory(c) { standCategory = c; renderStand(); }
+    function openKiosk(idx = 0) { kioskIndex = idx; renderKioskSlide(); document.getElementById("kioskOverlay").classList.add("open"); }
+    function closeKiosk() {
+      document.getElementById("kioskOverlay").classList.remove("open");
+      if (kioskTimer) { clearInterval(kioskTimer); kioskTimer = null; document.getElementById("kioskAutoBtn").textContent = "Авто: Выкл"; }
+    }
+    function renderKioskSlide() {
+      const card = SITE_CONFIG.STAND_CARDS[kioskIndex];
+      document.getElementById("kioskCounter").textContent = `${kioskIndex + 1} / ${SITE_CONFIG.STAND_CARDS.length}`;
+      document.getElementById("kioskSlideContent").innerHTML = `
+        <span style="display:inline-flex;padding:6px 12px;border-radius:10px;background:var(--red);font-size:12px;font-weight:900;letter-spacing:0.06em;">${card.code}</span>
+        <h2 style="font-size:clamp(1.8rem,5vw,3rem);font-weight:900;margin:16px 0 8px;">${card.title}</h2>
+        <p style="font-size:17px;color:#CBD5E1;margin:0 0 24px;">${card.subtitle}</p>
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.5;color:#F1F5F9;">${card.points.map(p => `<div style="padding:14px 16px;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);">${p}</div>`).join("")}</div>`;
+    }
+    function nextKioskSlide() { kioskIndex = (kioskIndex + 1) % SITE_CONFIG.STAND_CARDS.length; renderKioskSlide(); }
+    function prevKioskSlide() { kioskIndex = (kioskIndex - 1 + SITE_CONFIG.STAND_CARDS.length) % SITE_CONFIG.STAND_CARDS.length; renderKioskSlide(); }
+    function toggleKioskAuto() {
+      if (kioskTimer) { clearInterval(kioskTimer); kioskTimer = null; document.getElementById("kioskAutoBtn").textContent = "Авто: Выкл"; }
+      else { kioskTimer = setInterval(nextKioskSlide, 5000); document.getElementById("kioskAutoBtn").textContent = "Авто: Вкл"; }
+    }
+    const CHECKLIST_DATA = [
+      "Зарегистрироваться на портале будьвдвижении.рф",
+      "Выбрать Правохеттинскую школу в профиле",
+      "Подписаться на группу ВК и Telegram первички",
+      "Заглянуть в кабинет педагога-организатора на перемене",
+      "Поучаствовать в ближайшей акции или квизе"
+    ];
+    function renderChecklist() {
+      let state = [];
+      try { state = JSON.parse(localStorage.getItem(LS_CHECKLIST) || "[]"); } catch (e) {}
+      const done = state.filter(Boolean).length;
+      const pct = Math.round((done / CHECKLIST_DATA.length) * 100);
+      document.getElementById("checklistPercent").textContent = pct + "%";
+      document.getElementById("checklistBar").style.width = pct + "%";
+      document.getElementById("checklistItems").innerHTML = CHECKLIST_DATA.map((text, idx) => `
+        <label style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:${state[idx] ? "var(--red-soft)" : "var(--surface)"};border:1px solid ${state[idx] ? "rgba(225,30,36,0.3)" : "var(--border)"};cursor:pointer;font-size:14px;font-weight:600;">
+          <input type="checkbox" ${state[idx] ? "checked" : ""} onchange="toggleChecklist(${idx})" style="width:18px;height:18px;accent-color:var(--red);" />
+          <span style="${state[idx] ? "text-decoration:line-through;color:var(--muted);" : ""}">${text}</span>
+        </label>`).join("");
+    }
+    function toggleChecklist(idx) {
+      let state = [];
+      try { state = JSON.parse(localStorage.getItem(LS_CHECKLIST) || "[]"); } catch (e) {}
+      state[idx] = !state[idx];
+      localStorage.setItem(LS_CHECKLIST, JSON.stringify(state));
+      renderChecklist();
+    }
+    function loadIdeas() {
+      try { const raw = localStorage.getItem(LS_IDEAS); if (raw) return JSON.parse(raw); } catch (e) {}
+      return [
+        { id: 1, title: "Квиз по истории Ямала между 7–9 классами", author: "Совет Первых", votes: 14 },
+        { id: 2, title: "День без рюкзаков в конце четверти", author: "Александра, 10 класс", votes: 22 }
+      ];
+    }
+    let ideas = loadIdeas();
+    function renderIdeas() {
+      document.getElementById("ideasList").innerHTML = ideas.map(item => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;background:var(--white);border:1.5px solid var(--border);">
+          <div><div style="font-size:15px;font-weight:800;color:var(--dark);">${item.title}</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">Предложил(а): ${item.author}</div></div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="voteIdea(${item.id})">👍 ${item.votes}</button>
+        </div>`).join("");
+    }
+    function voteIdea(id) {
+      const target = ideas.find(i => i.id === id);
+      if (target) { target.votes += 1; localStorage.setItem(LS_IDEAS, JSON.stringify(ideas)); renderIdeas(); }
+    }
+    document.getElementById("ideaForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("ideaTitle").value.trim(), author = document.getElementById("ideaAuthor").value.trim();
+      if (!title || !author) return;
+      ideas.unshift({ id: Date.now(), title, author, votes: 1 });
+      localStorage.setItem(LS_IDEAS, JSON.stringify(ideas));
+      e.target.reset();
+      renderIdeas();
+    });
+    function getInitials(name) { return (name || "?").trim().slice(0, 2).toUpperCase(); }
+    function renderParticipants() {
+      document.getElementById("pTotalCount").textContent = participants.length;
+      document.getElementById("heroParticipantsCount").textContent = participants.length;
+      document.getElementById("pLeaderCount").textContent = participants.filter(p => p.isLeader).length;
+      document.getElementById("pDirectionFilters").innerHTML = SITE_CONFIG.PARTICIPANT_DIRECTIONS.map(dir => {
+        const count = dir === "Все" ? participants.length : participants.filter(p => p.direction === dir).length;
+        return `<button type="button" class="tab-btn ${pDirection === dir ? "active" : ""}" onclick="setPDirection('${dir}')">${dir} (${count})</button>`;
+      }).join("");
+      const q = pSearch.toLowerCase().trim();
+      const filtered = participants.filter(p => (pDirection === "Все" || p.direction === pDirection) && (!q || [p.name, p.grade, p.role, p.direction, p.bio].join(" ").toLowerCase().includes(q)));
+      document.getElementById("pShownCount").textContent = `Показано: ${filtered.length}`;
+      if (!filtered.length) {
+        document.getElementById("participantsGrid").innerHTML = `<div style="grid-column:1/-1;padding:36px;text-align:center;color:var(--muted);background:var(--surface);border-radius:20px;">Никого не найдено. Попробуй изменить поиск или фильтр.</div>`;
+        return;
+      }
+      document.getElementById("participantsGrid").innerHTML = filtered.map(p => `
+        <article class="p-card">
+          <div class="p-photo-wrap">
+            ${p.photo ? `<img src="${p.photo}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="p-avatar-fallback" style="display:none;">${getInitials(p.name)}</div>` : `<div class="p-avatar-fallback">${getInitials(p.name)}</div>`}
+            ${p.isLeader ? `<span class="p-leader-badge">👑 Лидер</span>` : ""}
+          </div>
+          <div class="p-card-body">
+            <div class="p-card-top"><h3 class="p-name">${p.name}</h3><span class="p-grade">${p.grade}</span></div>
+            <div class="p-role-line">${p.role} · ${p.direction}</div>
+            <p class="p-bio">${p.bio || ""}</p>
+            <div class="p-card-actions admin-only">
+              <button type="button" class="p-action-btn" onclick="triggerQuickPhoto(${p.id})">Фото</button>
+              <button type="button" class="p-action-btn" onclick="openParticipantModal(${p.id})">Изменить</button>
+              ${p.photo ? `<button type="button" class="p-action-btn danger" onclick="removeParticipantPhoto(${p.id})">Убрать фото</button>` : ""}
+              <button type="button" class="p-action-btn danger" onclick="deleteParticipant(${p.id})">Удалить</button>
+            </div>
+          </div>
+        </article>`).join("");
+    }
+    function setPDirection(dir) { pDirection = dir; renderParticipants(); }
+    document.getElementById("pSearchInput").addEventListener("input", (e) => { pSearch = e.target.value; renderParticipants(); });
+    function compressImage(file, callback) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 480, scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          callback(canvas.toDataURL("image/jpeg", 0.78));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    function triggerQuickPhoto(id) { quickPhotoTargetId = id; document.getElementById("quickPhotoInput").click(); }
+    document.getElementById("quickPhotoInput").addEventListener("change", (e) => {
+      const file = e.target.files[0]; if (!file || quickPhotoTargetId === null) return;
+      compressImage(file, (dataUrl) => { const target = participants.find(p => p.id === quickPhotoTargetId); if (target) { target.photo = dataUrl; saveParticipants(); renderParticipants(); } e.target.value = ""; });
+    });
+    function removeParticipantPhoto(id) { const target = participants.find(p => p.id === id); if (target) { target.photo = ""; saveParticipants(); renderParticipants(); } }
+    function deleteParticipant(id) { if (!confirm("Удалить участника из списка?")) return; participants = participants.filter(p => p.id !== id); saveParticipants(); renderParticipants(); }
+    function openParticipantModal(id = null) {
+      modalTempPhoto = null; document.getElementById("pInputPhotoFile").value = "";
+      if (id) {
+        const p = participants.find(x => x.id === id); if (!p) return;
+        document.getElementById("pModalTitle").textContent = "Изменить участника";
+        document.getElementById("pEditId").value = p.id; document.getElementById("pInputName").value = p.name;
+        document.getElementById("pInputGrade").value = p.grade; document.getElementById("pInputDirection").value = p.direction;
+        document.getElementById("pInputRole").value = p.role; document.getElementById("pInputBio").value = p.bio || "";
+        document.getElementById("pInputLeader").checked = !!p.isLeader; modalTempPhoto = p.photo || "";
+        if (p.photo) { document.getElementById("pPhotoPreview").src = p.photo; document.getElementById("pPhotoPreviewWrap").style.display = "flex"; }
+        else { document.getElementById("pPhotoPreviewWrap").style.display = "none"; }
+      } else {
+        document.getElementById("pModalTitle").textContent = "Добавить участника"; document.getElementById("pEditId").value = "";
+        document.getElementById("participantForm").reset(); document.getElementById("pPhotoPreviewWrap").style.display = "none";
+      }
+      document.getElementById("participantModal").classList.add("open");
+    }
+    function closeParticipantModal() { document.getElementById("participantModal").classList.remove("open"); }
+    function clearModalPhoto() { modalTempPhoto = ""; document.getElementById("pInputPhotoFile").value = ""; document.getElementById("pPhotoPreviewWrap").style.display = "none"; }
+    document.getElementById("pInputPhotoFile").addEventListener("change", (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      compressImage(file, (dataUrl) => { modalTempPhoto = dataUrl; document.getElementById("pPhotoPreview").src = dataUrl; document.getElementById("pPhotoPreviewWrap").style.display = "flex"; });
+    });
+    document.getElementById("participantForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("pEditId").value;
+      const data = { name: document.getElementById("pInputName").value.trim(), grade: document.getElementById("pInputGrade").value.trim(), direction: document.getElementById("pInputDirection").value, role: document.getElementById("pInputRole").value.trim(), bio: document.getElementById("pInputBio").value.trim(), isLeader: document.getElementById("pInputLeader").checked, photo: modalTempPhoto !== null ? modalTempPhoto : "" };
+      if (editId) { const idx = participants.findIndex(p => String(p.id) === String(editId)); if (idx !== -1) participants[idx] = { ...participants[idx], ...data }; }
+      else { participants.push({ id: Date.now(), ...data }); }
+      saveParticipants(); renderParticipants(); closeParticipantModal();
+    });
+    function exportParticipantsJson() { const blob = new Blob([JSON.stringify(participants, null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "participants.json"; a.click(); }
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      const file = e.target.files[0]; if (!file) return; const reader = new FileReader();
+      reader.onload = (ev) => { try { const parsed = JSON.parse(ev.target.result); if (Array.isArray(parsed)) { participants = parsed; saveParticipants(); renderParticipants(); } } catch (err) { alert("Ошибка чтения JSON-файла."); } };
+      reader.readAsText(file);
+    });
+    function copyConfigCode() {
+      const code = "PARTICIPANTS: " + JSON.stringify(participants, null, 2) + ",";
+      navigator.clipboard.writeText(code).then(() => alert("Готовый массив PARTICIPANTS скопирован в буфер обмена!")).catch(() => alert("Не удалось скопировать автоматически — используй Экспорт JSON."));
+    }
+    function resetParticipants() { if (!confirm("Сбросить список участников к исходному из кода сайта?")) return; localStorage.removeItem(LS_PARTICIPANTS); participants = JSON.parse(JSON.stringify(SITE_CONFIG.PARTICIPANTS)); renderParticipants(); }
+    function isAdmin() { return sessionStorage.getItem("pervie_admin_logged_in") === "1"; }
+    function updateAdminUI() { const active = isAdmin(); document.body.classList.toggle("is-admin", active); const btn = document.getElementById("adminFooterBtn"); if (btn) btn.textContent = active ? "🔓 Админ (вкл)" : "🔒 Администратор"; }
+    function openAdminModal() {
+      if (isAdmin()) { document.getElementById("adminModalTitle").textContent = "Режим администратора"; document.getElementById("adminPanelActive").style.display = "block"; document.getElementById("adminLoginForm").style.display = "none"; }
+      else { document.getElementById("adminModalTitle").textContent = "Вход администратора"; document.getElementById("adminPanelActive").style.display = "none"; document.getElementById("adminLoginForm").style.display = "block"; }
+      document.getElementById("adminModal").classList.add("open");
+    }
+    function closeAdminModal() { document.getElementById("adminModal").classList.remove("open"); }
+    function logoutAdmin() { sessionStorage.removeItem("pervie_admin_logged_in"); updateAdminUI(); closeAdminModal(); }
+    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const p = document.getElementById("adminLoginPass").value, err = document.getElementById("adminLoginError");
+      if (p === ADMIN_PASSWORD) { sessionStorage.setItem("pervie_admin_logged_in", "1"); document.getElementById("adminLoginPass").value = ""; err.style.display = "none"; updateAdminUI(); closeAdminModal(); }
+      else { err.textContent = "Неверный пароль."; err.style.display = "block"; }
+    });
+    updateAdminUI(); renderStand(); renderChecklist(); renderIdeas(); renderParticipants();
+    if (window.location.hash === "#participants") { navigateTo("participants"); }
+  </script>
+</body>
+</html>
