@@ -121,6 +121,8 @@
     .card-list li::before { content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; border-radius: 999px; background: var(--red); }
     .card-list li strong { color: var(--dark); font-weight: 800; }
     .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; font-weight: 800; color: var(--red); }
+    .stand-card-actions { display: none; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    body.is-admin .stand-card-actions { display: flex; flex-wrap: wrap; }
     .spa-view { display: none; }
     .spa-view.active { display: block; }
     .p-hero { background: linear-gradient(155deg, #0F172A 0%, #1E293B 100%); color: var(--white); padding: 36px 0 44px; }
@@ -140,14 +142,15 @@
     @media (min-width: 1080px) { .participants-grid { grid-template-columns: repeat(3, 1fr); } }
     .p-card { display: flex; flex-direction: column; background: var(--white); border: 1.5px solid var(--border); border-radius: 22px; overflow: hidden; transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition); }
     .p-card:hover { transform: translateY(-3px); border-color: rgba(225, 30, 36, 0.38); box-shadow: 0 16px 34px rgba(15, 23, 42, 0.09); }
-    .p-photo-wrap { position: relative; width: 100%; aspect-ratio: 4 / 5; min-height: 300px; max-height: 410px; background: #0F172A; overflow: hidden; }
+    .p-photo-wrap { position: relative; width: 100%; aspect-ratio: 4 / 5; min-height: 300px; max-height: 410px; background: #0F172A; overflow: hidden; cursor: pointer; }
     .p-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transition: transform 0.35s ease; }
     .p-card:hover .p-photo-wrap img { transform: scale(1.03); }
     .p-avatar-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #E11E24 0%, #0F172A 100%); color: #FFFFFF; font-size: 52px; font-weight: 900; letter-spacing: -0.03em; }
     .p-leader-badge { position: absolute; top: 12px; left: 12px; padding: 5px 11px; border-radius: 999px; background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(8px); color: #FFFFFF; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; border: 1px solid rgba(255, 255, 255, 0.16); }
     .p-card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .p-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-    .p-name { font-size: 18px; font-weight: 900; color: var(--dark); margin: 0; line-height: 1.2; }
+    .p-name { font-size: 18px; font-weight: 900; color: var(--dark); margin: 0; line-height: 1.2; cursor: pointer; }
+    .p-name:hover { color: var(--red); }
     .p-grade { padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 11px; font-weight: 700; color: var(--slate); white-space: nowrap; flex-shrink: 0; }
     .p-role-line { font-size: 13px; font-weight: 800; color: var(--red); }
     .p-bio { font-size: 13px; color: var(--slate); line-height: 1.5; margin: 0; flex: 1; }
@@ -229,10 +232,10 @@
             ДВИЖЕНИЕ <span>ПЕРВЫХ</span>
           </h1>
           <p class="hero-subtitle">
-            Официальный цифровой стенд первичного отделения нашей школы. Все 14 разделов, команда актива, актуальные события, чек-лист новичка и банк идей — в одном удобном месте.
+            Официальный цифровой стенд первичного отделения нашей школы. Все разделы, команда актива, актуальные события, чек-лист новичка и банк идей — в одном удобном месте.
           </p>
           <div class="hero-buttons">
-            <a href="#cards" class="btn btn-primary">Открыть 14 карточек →</a>
+            <a href="#cards" class="btn btn-primary">Открыть карточки стенда →</a>
             <button type="button" class="btn btn-dark" onclick="navigateTo('participants')">Наша команда</button>
             <a href="#checklist" class="btn btn-outline">Стать Первым</a>
           </div>
@@ -248,7 +251,7 @@
           </p>
           <div class="hero-stats">
             <div class="hero-stat-box">
-              <div class="hero-stat-num">14</div>
+              <div class="hero-stat-num" id="heroStandCount">14</div>
               <div class="hero-stat-txt">Разделов</div>
             </div>
             <div class="hero-stat-box">
@@ -266,9 +269,16 @@
     <section id="cards" class="section">
       <div class="container-app">
         <div class="section-head">
-          <span class="section-tag">Цифровой стенд</span>
-          <h2 class="section-title">Все 14 разделов первичного отделения</h2>
-          <p class="section-desc">Выбирай категорию или нажимай на любую карточку, чтобы открыть её в полноэкранном режиме.</p>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+            <div>
+              <span class="section-tag">Цифровой стенд</span>
+              <h2 class="section-title">Разделы первичного отделения</h2>
+              <p class="section-desc">Выбирай категорию или нажимай на карточку, чтобы открыть её в полном режиме.</p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-primary btn-sm admin-only" onclick="openStandModal()">+ Добавить раздел</button>
+            </div>
+          </div>
         </div>
         <div id="standFilters" class="filter-tabs"></div>
         <div id="standCardsGrid" class="cards-grid"></div>
@@ -298,7 +308,7 @@
         <div class="section-head">
           <span class="section-tag">Самоуправление</span>
           <h2 class="section-title">Банк идей и голосование</h2>
-          <p class="section-desc">Предлагай мероприятия, квизы или акции для Правохеттинской школы и голосуй за лучшие инициативы. Всё сохраняется локально.</p>
+          <p class="section-desc">Предлагай мероприятия, квизы или акции для Правохеттинской школы и голосуй за лучшие инициативы.</p>
         </div>
         <div style="display:grid;grid-template-columns:1fr;gap:24px;align-items:start;">
           <form id="ideaForm" style="background:var(--surface);border:1.5px solid var(--border);border-radius:24px;padding:24px;max-width:640px;">
@@ -329,7 +339,7 @@
         </div>
         <h1 style="font-size:clamp(2rem,5vw,3rem);font-weight:900;margin:0 0 10px;letter-spacing:-0.03em;">Актив школы в лицах</h1>
         <p style="font-size:15px;color:#CBD5E1;max-width:640px;margin:0;">
-          Команда первичного отделения «Движение Первых» Правохеттинской школы. Здесь можно искать ребят, фильтровать по направлениям, добавлять участников и менять фотографии. Всё сохраняется локально.
+          Команда первичного отделения «Движение Первых» Правохеттинской школы. Ищи ребят, фильтруй по направлениям и управляй составом.
         </p>
       </div>
     </div>
@@ -341,13 +351,13 @@
         </div>
         <div class="p-controls-meta">
           <span id="pShownCount">Показано: 8</span>
-          <span>Активный состав нашего отделения · Всё сохраняется локально</span>
+          <span>Активный состав нашего отделения</span>
         </div>
         <div class="p-toolbar-actions">
           <button type="button" class="btn btn-primary btn-sm admin-only" onclick="openParticipantModal()">+ Добавить участника</button>
           <button type="button" class="btn btn-outline btn-sm admin-only" onclick="exportParticipantsJson()">Экспорт JSON</button>
           <button type="button" class="btn btn-outline btn-sm admin-only" onclick="document.getElementById('importJsonInput').click()">Импорт JSON</button>
-          <button type="button" class="btn btn-outline btn-sm admin-only" onclick="copyConfigCode()">Копировать код для сайта</button>
+          <button type="button" class="btn btn-outline btn-sm admin-only" onclick="copyConfigCode()">Копировать код</button>
           <button type="button" class="btn btn-outline btn-sm admin-only" onclick="resetParticipants()">Сбросить список</button>
           <input id="importJsonInput" type="file" accept=".json,application/json" style="display:none;" />
           <input id="quickPhotoInput" type="file" accept="image/*" style="display:none;" />
@@ -365,6 +375,7 @@
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
         <a href="https://vk.com/hettaschool" target="_blank" rel="noopener" style="color:#FFFFFF;font-weight:700;text-decoration:none;">ВК ↗</a>
         <a href="https://t.me/hettapervyh" target="_blank" rel="noopener" style="color:#FFFFFF;font-weight:700;text-decoration:none;">Telegram ↗</a>
+        <!-- Мессенджер MAX: заготовка на будущее -->
         <a href="https://будьвдвижении.рф" target="_blank" rel="noopener" style="color:#FFFFFF;font-weight:700;text-decoration:none;">будьвдвижении.рф ↗</a>
         <a href="#participants" onclick="navigateTo('participants')" style="color:#FFFFFF;font-weight:700;text-decoration:none;">Участники</a>
         <button id="adminFooterBtn" type="button" class="admin-footer-btn" onclick="openAdminModal()">🔒 Администратор</button>
@@ -381,6 +392,66 @@
       <div style="border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,0.14);background:#1E293B;">
         <img src="19700.webp" alt="Заяц-пасхалка" style="width:100%;max-height:60vh;object-fit:contain;margin:0 auto;" />
       </div>
+    </div>
+  </div>
+  <div id="detailModal" class="modal-backdrop" onclick="if(event.target===this) closeDetailModal()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <span id="detailBadge" style="padding:4px 10px;border-radius:8px;background:var(--red-soft);color:var(--red);font-size:11px;font-weight:900;text-transform:uppercase;"></span>
+        <button type="button" onclick="closeDetailModal()" style="border:none;background:none;font-size:22px;cursor:pointer;color:var(--slate);">×</button>
+      </div>
+      <h2 id="detailTitle" style="font-size:22px;font-weight:900;margin:0 0 6px;color:var(--dark);"></h2>
+      <p id="detailSubtitle" style="font-size:14px;font-weight:600;color:var(--muted);margin:0 0 16px;"></p>
+      <div id="detailContent" style="font-size:15px;color:var(--slate);line-height:1.6;display:flex;flex-direction:column;gap:12px;"></div>
+      <div style="margin-top:20px;text-align:right;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeDetailModal()">Закрыть</button>
+      </div>
+    </div>
+  </div>
+  <div id="standModal" class="modal-backdrop" onclick="if(event.target===this) closeStandModal()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+        <h3 id="standModalTitle" style="font-size:20px;font-weight:900;margin:0;">Добавить раздел стенда</h3>
+        <button type="button" onclick="closeStandModal()" style="border:none;background:none;font-size:22px;cursor:pointer;color:var(--slate);">×</button>
+      </div>
+      <form id="standForm">
+        <input id="standEditIndex" type="hidden" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="form-field">
+            <label for="standInputCode">Код карточки *</label>
+            <input id="standInputCode" type="text" required placeholder="05 / НОВОЕ" />
+          </div>
+          <div class="form-field">
+            <label for="standInputCat">Категория *</label>
+            <select id="standInputCat" required>
+              <option value="Штаб">Штаб</option>
+              <option value="Ценности">Ценности</option>
+              <option value="Участие">Участие</option>
+              <option value="Рост">Рост</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="standInputTitle">Заголовок *</label>
+          <input id="standInputTitle" type="text" required placeholder="Название раздела" />
+        </div>
+        <div class="form-field">
+          <label for="standInputSubtitle">Подзаголовок *</label>
+          <input id="standInputSubtitle" type="text" required placeholder="Краткое описание суть" />
+        </div>
+        <div class="form-field">
+          <label for="standInputPoints">Пункты (каждый с новой строки) *</label>
+          <textarea id="standInputPoints" rows="4" required placeholder="<b>01 Пункт:</b> Описание&#10;<b>02 Пункт:</b> Описание"></textarea>
+        </div>
+        <div class="form-field">
+          <label for="standInputCta">Текст кнопки / ссылки *</label>
+          <input id="standInputCta" type="text" required placeholder="Подробнее →" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeStandModal()">Отмена</button>
+          <button type="submit" class="btn btn-primary btn-sm">Сохранить</button>
+        </div>
+      </form>
     </div>
   </div>
   <div id="participantModal" class="modal-backdrop" onclick="if(event.target===this) closeParticipantModal()">
@@ -455,11 +526,41 @@
       </form>
       <div id="adminPanelActive" style="display:none;">
         <p style="font-size:14px;color:var(--slate);margin:0 0 16px;">
-          Режим администратора <strong>включён</strong>. Теперь на странице «Участники» доступны все кнопки добавления, изменения и удаления.
+          Режим администратора <strong>включён</strong>. Теперь доступны добавление, изменение и удаление разделов, участников и идей.
         </p>
+        <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;" />
+        <h4 style="font-size:16px;font-weight:900;margin:0 0 10px;color:var(--dark);">Публикация на GitHub</h4>
+        <p style="font-size:13px;color:var(--muted);margin:0 0 12px;">Токен доступа (PAT) хранится <strong>только в сессии браузера</strong> и автоматически стирается при выходе из админки или закрытии вкладки.</p>
+        <div class="form-field">
+          <label for="ghOwner">Владелец репозитория (username)</label>
+          <input id="ghOwner" type="text" placeholder="например: hards19" />
+        </div>
+        <div class="form-field">
+          <label for="ghRepo">Имя репозитория (repo)</label>
+          <input id="ghRepo" type="text" placeholder="например: pervie-stand" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-field">
+            <label for="ghBranch">Ветка</label>
+            <input id="ghBranch" type="text" value="main" />
+          </div>
+          <div class="form-field">
+            <label for="ghPath">Путь к файлу</label>
+            <input id="ghPath" type="text" value="index.html" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="ghToken">GitHub Personal Access Token (PAT)</label>
+          <input id="ghToken" type="password" placeholder="ghp_..." />
+        </div>
+        <div id="githubSyncStatus" style="font-size:13px;font-weight:700;color:var(--red);margin-bottom:12px;"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveGitHubSettings()">Сохранить настройки</button>
+          <button type="button" class="btn btn-dark btn-sm" onclick="syncToGitHub()">🚀 Опубликовать на GitHub</button>
+        </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="navigateTo('participants'); closeAdminModal();">Перейти к участникам</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="logoutAdmin()">Выйти из режима</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="navigateTo('participants'); closeAdminModal();">К участникам</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="logoutAdmin()">Выйти из админки</button>
         </div>
       </div>
     </div>
@@ -511,8 +612,10 @@
       PARTICIPANT_DIRECTIONS: ["Все", "Совет Первых", "Медиа", "Спорт", "Волонтёрство"]
     };
     const LS_PARTICIPANTS = "pravokhetta_participants_v2";
+    const LS_STAND = "pravokhetta_stand_v2";
     const LS_CHECKLIST = "pravokhetta_checklist_v1";
     const LS_IDEAS = "pravokhetta_ideas_v1";
+    
     let standCategory = "Все";
     let pDirection = "Все";
     let pSearch = "";
@@ -520,6 +623,22 @@
     let modalTempPhoto = null;
     let kioskIndex = 0;
     let kioskTimer = null;
+
+    function loadStandCards() {
+      try {
+        const raw = localStorage.getItem(LS_STAND);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(SITE_CONFIG.STAND_CARDS));
+    }
+    let standCards = loadStandCards();
+    function saveStandCards() {
+      try { localStorage.setItem(LS_STAND, JSON.stringify(standCards)); } catch (e) {}
+    }
+
     function loadParticipants() {
       try {
         const raw = localStorage.getItem(LS_PARTICIPANTS);
@@ -532,66 +651,192 @@
     }
     let participants = loadParticipants();
     function saveParticipants() {
-      try { localStorage.setItem(LS_PARTICIPANTS, JSON.stringify(participants)); } catch (e) { alert("Не удалось сохранить в localStorage (возможно, слишком большие фото)."); }
+      try { localStorage.setItem(LS_PARTICIPANTS, JSON.stringify(participants)); } catch (e) {}
     }
+
     function navigateTo(view) {
       document.querySelectorAll(".spa-view").forEach(el => el.classList.remove("active"));
-      document.getElementById("view-" + view).classList.add("active");
+      const targetView = document.getElementById("view-" + view);
+      if (targetView) targetView.classList.add("active");
       document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("active", a.getAttribute("data-nav") === view));
       if (view === "participants") { window.location.hash = "participants"; renderParticipants(); }
       else if (window.location.hash === "#participants") history.replaceState(null, "", "#");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     function navigateToSection(id) { navigateTo("home"); setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 60); }
-    function closeMobileMenu() { document.getElementById("mobileMenu").classList.remove("open"); }
-    document.getElementById("menuToggleBtn").addEventListener("click", () => document.getElementById("mobileMenu").classList.toggle("open"));
+    function closeMobileMenu() { const menu = document.getElementById("mobileMenu"); if (menu) menu.classList.remove("open"); }
+    const menuToggle = document.getElementById("menuToggleBtn");
+    if (menuToggle) {
+      menuToggle.addEventListener("click", () => {
+        const menu = document.getElementById("mobileMenu");
+        if (menu) menu.classList.toggle("open");
+      });
+    }
+
     let easterClicks = 0, easterTimer = null;
     const easterBtn = document.getElementById("firstEasterBtn");
-    easterBtn.addEventListener("click", () => {
-      easterClicks = Math.min(easterClicks + 1, 5);
-      easterBtn.classList.remove("shake-1", "shake-2", "shake-3", "shake-4", "shake-5");
-      void easterBtn.offsetWidth;
-      easterBtn.classList.add("shake-" + easterClicks);
-      if (navigator.vibrate) navigator.vibrate(25 * easterClicks);
-      clearTimeout(easterTimer);
-      if (easterClicks >= 5) { easterClicks = 0; setTimeout(() => document.getElementById("easterModal").classList.add("open"), 260); }
-      else { easterTimer = setTimeout(() => { easterClicks = 0; }, 5000); }
-    });
-    function closeEasterModal() { document.getElementById("easterModal").classList.remove("open"); }
+    if (easterBtn) {
+      easterBtn.addEventListener("click", () => {
+        easterClicks = Math.min(easterClicks + 1, 5);
+        easterBtn.classList.remove("shake-1", "shake-2", "shake-3", "shake-4", "shake-5");
+        void easterBtn.offsetWidth;
+        easterBtn.classList.add("shake-" + easterClicks);
+        if (navigator.vibrate) navigator.vibrate(25 * easterClicks);
+        clearTimeout(easterTimer);
+        if (easterClicks >= 5) { easterClicks = 0; setTimeout(() => { const modal = document.getElementById("easterModal"); if (modal) modal.classList.add("open"); }, 260); }
+        else { easterTimer = setTimeout(() => { easterClicks = 0; }, 5000); }
+      });
+    }
+    function closeEasterModal() { const modal = document.getElementById("easterModal"); if (modal) modal.classList.remove("open"); }
+
+    // Stand Cards Rendering & CRUD
     function renderStand() {
       const cats = ["Все", "Штаб", "Ценности", "Участие", "Рост"];
-      document.getElementById("standFilters").innerHTML = cats.map(c => `<button type="button" class="tab-btn ${standCategory === c ? "active" : ""}" onclick="setStandCategory('${c}')">${c}</button>`).join("");
-      const filtered = standCategory === "Все" ? SITE_CONFIG.STAND_CARDS : SITE_CONFIG.STAND_CARDS.filter(c => c.cat === standCategory);
-      document.getElementById("standCardsGrid").innerHTML = filtered.map((card) => `
-        <article class="stand-card" onclick="${card.action === "participants" ? "navigateTo('participants')" : `openKiosk(${SITE_CONFIG.STAND_CARDS.indexOf(card)})`}">
-          <span class="card-code">${card.code}</span>
-          <h3 class="card-title">${card.title}</h3>
-          <p class="card-subtitle">${card.subtitle}</p>
-          <ul class="card-list">${card.points.map(p => `<li>${p}</li>`).join("")}</ul>
-          <div class="card-footer"><span>${card.cta}</span><span>→</span></div>
-        </article>`).join("");
+      const filtersEl = document.getElementById("standFilters");
+      if (filtersEl) {
+        filtersEl.innerHTML = cats.map(c => `<button type="button" class="tab-btn ${standCategory === c ? "active" : ""}" onclick="setStandCategory('${c}')">${c}</button>`).join("");
+      }
+      const filtered = standCategory === "Все" ? standCards : standCards.filter(c => c.cat === standCategory);
+      const gridEl = document.getElementById("standCardsGrid");
+      const heroStandCount = document.getElementById("heroStandCount");
+      if (heroStandCount) heroStandCount.textContent = standCards.length;
+
+      if (gridEl) {
+        gridEl.innerHTML = filtered.map((card) => {
+          const actualIndex = standCards.indexOf(card);
+          return `
+          <article class="stand-card" onclick="${card.action === "participants" ? "navigateTo('participants')" : `openKiosk(${actualIndex})`}">
+            <span class="card-code">${card.code}</span>
+            <h3 class="card-title">${card.title}</h3>
+            <p class="card-subtitle">${card.subtitle}</p>
+            <ul class="card-list">${card.points.map(p => `<li>${p}</li>`).join("")}</ul>
+            <div class="card-footer">
+              <span onclick="event.stopPropagation(); openDetailModal('stand', ${actualIndex});" style="text-decoration:underline;cursor:pointer;">Читать полностью</span>
+              <span>${card.cta} →</span>
+            </div>
+            <div class="stand-card-actions admin-only">
+              <button type="button" class="p-action-btn" onclick="event.stopPropagation(); openStandModal(${actualIndex})">Изменить</button>
+              <button type="button" class="p-action-btn danger" onclick="event.stopPropagation(); deleteStandCard(${actualIndex})">Удалить</button>
+            </div>
+          </article>`;
+        }).join("");
+      }
     }
     function setStandCategory(c) { standCategory = c; renderStand(); }
-    function openKiosk(idx = 0) { kioskIndex = idx; renderKioskSlide(); document.getElementById("kioskOverlay").classList.add("open"); }
+
+    function openKiosk(idx = 0) { kioskIndex = idx; renderKioskSlide(); const overlay = document.getElementById("kioskOverlay"); if (overlay) overlay.classList.add("open"); }
     function closeKiosk() {
-      document.getElementById("kioskOverlay").classList.remove("open");
-      if (kioskTimer) { clearInterval(kioskTimer); kioskTimer = null; document.getElementById("kioskAutoBtn").textContent = "Авто: Выкл"; }
+      const overlay = document.getElementById("kioskOverlay");
+      if (overlay) overlay.classList.remove("open");
+      if (kioskTimer) { clearInterval(kioskTimer); kioskTimer = null; const btn = document.getElementById("kioskAutoBtn"); if (btn) btn.textContent = "Авто: Выкл"; }
     }
     function renderKioskSlide() {
-      const card = SITE_CONFIG.STAND_CARDS[kioskIndex];
-      document.getElementById("kioskCounter").textContent = `${kioskIndex + 1} / ${SITE_CONFIG.STAND_CARDS.length}`;
-      document.getElementById("kioskSlideContent").innerHTML = `
-        <span style="display:inline-flex;padding:6px 12px;border-radius:10px;background:var(--red);font-size:12px;font-weight:900;letter-spacing:0.06em;">${card.code}</span>
-        <h2 style="font-size:clamp(1.8rem,5vw,3rem);font-weight:900;margin:16px 0 8px;">${card.title}</h2>
-        <p style="font-size:17px;color:#CBD5E1;margin:0 0 24px;">${card.subtitle}</p>
-        <div style="display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.5;color:#F1F5F9;">${card.points.map(p => `<div style="padding:14px 16px;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);">${p}</div>`).join("")}</div>`;
+      const card = standCards[kioskIndex] || standCards[0];
+      const counter = document.getElementById("kioskCounter");
+      if (counter) counter.textContent = `${kioskIndex + 1} / ${standCards.length}`;
+      const content = document.getElementById("kioskSlideContent");
+      if (content && card) {
+        content.innerHTML = `
+          <span style="display:inline-flex;padding:6px 12px;border-radius:10px;background:var(--red);font-size:12px;font-weight:900;letter-spacing:0.06em;">${card.code}</span>
+          <h2 style="font-size:clamp(1.8rem,5vw,3rem);font-weight:900;margin:16px 0 8px;">${card.title}</h2>
+          <p style="font-size:17px;color:#CBD5E1;margin:0 0 24px;">${card.subtitle}</p>
+          <div style="display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.5;color:#F1F5F9;">${card.points.map(p => `<div style="padding:14px 16px;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);">${p}</div>`).join("")}</div>`;
+      }
     }
-    function nextKioskSlide() { kioskIndex = (kioskIndex + 1) % SITE_CONFIG.STAND_CARDS.length; renderKioskSlide(); }
-    function prevKioskSlide() { kioskIndex = (kioskIndex - 1 + SITE_CONFIG.STAND_CARDS.length) % SITE_CONFIG.STAND_CARDS.length; renderKioskSlide(); }
+    function nextKioskSlide() { kioskIndex = (kioskIndex + 1) % standCards.length; renderKioskSlide(); }
+    function prevKioskSlide() { kioskIndex = (kioskIndex - 1 + standCards.length) % standCards.length; renderKioskSlide(); }
     function toggleKioskAuto() {
-      if (kioskTimer) { clearInterval(kioskTimer); kioskTimer = null; document.getElementById("kioskAutoBtn").textContent = "Авто: Выкл"; }
-      else { kioskTimer = setInterval(nextKioskSlide, 5000); document.getElementById("kioskAutoBtn").textContent = "Авто: Вкл"; }
+      const btn = document.getElementById("kioskAutoBtn");
+      if (kioskTimer) { clearInterval(kioskTimer); kioskTimer = null; if (btn) btn.textContent = "Авто: Выкл"; }
+      else { kioskTimer = setInterval(nextKioskSlide, 5000); if (btn) btn.textContent = "Авто: Вкл"; }
     }
+
+    // Stand Modal (Add / Edit)
+    function openStandModal(index = null) {
+      if (index !== null) {
+        const card = standCards[index];
+        if (!card) return;
+        document.getElementById("standModalTitle").textContent = "Изменить раздел стенда";
+        document.getElementById("standEditIndex").value = index;
+        document.getElementById("standInputCode").value = card.code;
+        document.getElementById("standInputCat").value = card.cat;
+        document.getElementById("standInputTitle").value = card.title;
+        document.getElementById("standInputSubtitle").value = card.subtitle;
+        document.getElementById("standInputPoints").value = card.points.map(p => p.replace(/<[^>]*>/g, '')).join("\n");
+        document.getElementById("standInputCta").value = card.cta;
+      } else {
+        document.getElementById("standModalTitle").textContent = "Добавить раздел стенда";
+        document.getElementById("standEditIndex").value = "";
+        document.getElementById("standForm").reset();
+      }
+      document.getElementById("standModal").classList.add("open");
+    }
+    function closeStandModal() { document.getElementById("standModal").classList.remove("open"); }
+
+    const standForm = document.getElementById("standForm");
+    if (standForm) {
+      standForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const editIdx = document.getElementById("standEditIndex").value;
+        const code = document.getElementById("standInputCode").value.trim();
+        const cat = document.getElementById("standInputCat").value;
+        const title = document.getElementById("standInputTitle").value.trim();
+        const subtitle = document.getElementById("standInputSubtitle").value.trim();
+        const rawPoints = document.getElementById("standInputPoints").value.trim().split("\n").filter(Boolean);
+        const points = rawPoints.map(pt => pt.includes("<b>") ? pt : `<b>${pt}</b>`);
+        const cta = document.getElementById("standInputCta").value.trim();
+
+        const newCard = { code, cat, title, subtitle, points, cta };
+        if (editIdx !== "") {
+          standCards[Number(editIdx)] = newCard;
+        } else {
+          standCards.push(newCard);
+        }
+        saveStandCards();
+        renderStand();
+        closeStandModal();
+      });
+    }
+
+    function deleteStandCard(index) {
+      if (!confirm("Удалить этот раздел стенда?")) return;
+      standCards.splice(index, 1);
+      saveStandCards();
+      renderStand();
+    }
+
+    // Detail Modal ("Читать полностью")
+    function openDetailModal(type, index) {
+      const modal = document.getElementById("detailModal");
+      const badge = document.getElementById("detailBadge");
+      const title = document.getElementById("detailTitle");
+      const subtitle = document.getElementById("detailSubtitle");
+      const content = document.getElementById("detailContent");
+
+      if (type === "stand") {
+        const card = standCards[index];
+        if (!card) return;
+        badge.textContent = card.cat;
+        title.textContent = card.title;
+        subtitle.textContent = card.subtitle + " (" + card.code + ")";
+        content.innerHTML = card.points.map(p => `<div style="padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--border);">${p}</div>`).join("");
+      } else if (type === "participant") {
+        const p = participants.find(x => x.id === index);
+        if (!p) return;
+        badge.textContent = p.direction + (p.isLeader ? " · 👑 Лидер" : "");
+        title.textContent = p.name + ", " + p.grade;
+        subtitle.textContent = p.role;
+        content.innerHTML = `
+          ${p.photo ? `<div style="border-radius:16px;overflow:hidden;max-height:360px;background:#0F172A;margin-bottom:12px;"><img src="${p.photo}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;" /></div>` : ""}
+          <div style="font-weight:700;color:var(--dark);">О себе / Деятельность:</div>
+          <p style="margin:0;color:var(--slate);">${p.bio || "Описание отсутствует."}</p>
+        `;
+      }
+      modal.classList.add("open");
+    }
+    function closeDetailModal() { document.getElementById("detailModal").classList.remove("open"); }
+
+    // Checklist
     const CHECKLIST_DATA = [
       "Зарегистрироваться на портале будьвдвижении.рф",
       "Выбрать Правохеттинскую школу в профиле",
@@ -601,26 +846,51 @@
     ];
     function renderChecklist() {
       let state = [];
-      try { state = JSON.parse(localStorage.getItem(LS_CHECKLIST) || "[]"); } catch (e) {}
+      try {
+        const raw = localStorage.getItem(LS_CHECKLIST);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) state = parsed;
+        }
+      } catch (e) {}
       const done = state.filter(Boolean).length;
-      const pct = Math.round((done / CHECKLIST_DATA.length) * 100);
-      document.getElementById("checklistPercent").textContent = pct + "%";
-      document.getElementById("checklistBar").style.width = pct + "%";
-      document.getElementById("checklistItems").innerHTML = CHECKLIST_DATA.map((text, idx) => `
-        <label style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:${state[idx] ? "var(--red-soft)" : "var(--surface)"};border:1px solid ${state[idx] ? "rgba(225,30,36,0.3)" : "var(--border)"};cursor:pointer;font-size:14px;font-weight:600;">
-          <input type="checkbox" ${state[idx] ? "checked" : ""} onchange="toggleChecklist(${idx})" style="width:18px;height:18px;accent-color:var(--red);" />
-          <span style="${state[idx] ? "text-decoration:line-through;color:var(--muted);" : ""}">${text}</span>
-        </label>`).join("");
+      const pct = Math.round((done / CHECKLIST_DATA.length) * 100) || 0;
+      const pctEl = document.getElementById("checklistPercent");
+      if (pctEl) pctEl.textContent = pct + "%";
+      const barEl = document.getElementById("checklistBar");
+      if (barEl) barEl.style.width = pct + "%";
+      const itemsEl = document.getElementById("checklistItems");
+      if (itemsEl) {
+        itemsEl.innerHTML = CHECKLIST_DATA.map((text, idx) => `
+          <label style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:${state[idx] ? "var(--red-soft)" : "var(--surface)"};border:1px solid ${state[idx] ? "rgba(225,30,36,0.3)" : "var(--border)"};cursor:pointer;font-size:14px;font-weight:600;">
+            <input type="checkbox" ${state[idx] ? "checked" : ""} onchange="toggleChecklist(${idx})" style="width:18px;height:18px;accent-color:var(--red);" />
+            <span style="${state[idx] ? "text-decoration:line-through;color:var(--muted);" : ""}">${text}</span>
+          </label>`).join("");
+      }
     }
     function toggleChecklist(idx) {
       let state = [];
-      try { state = JSON.parse(localStorage.getItem(LS_CHECKLIST) || "[]"); } catch (e) {}
+      try {
+        const raw = localStorage.getItem(LS_CHECKLIST);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) state = parsed;
+        }
+      } catch (e) {}
       state[idx] = !state[idx];
-      localStorage.setItem(LS_CHECKLIST, JSON.stringify(state));
+      try { localStorage.setItem(LS_CHECKLIST, JSON.stringify(state)); } catch (e) {}
       renderChecklist();
     }
+
+    // Ideas Bank
     function loadIdeas() {
-      try { const raw = localStorage.getItem(LS_IDEAS); if (raw) return JSON.parse(raw); } catch (e) {}
+      try {
+        const raw = localStorage.getItem(LS_IDEAS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (e) {}
       return [
         { id: 1, title: "Квиз по истории Ямала между 7–9 классами", author: "Совет Первых", votes: 14 },
         { id: 2, title: "День без рюкзаков в конце четверти", author: "Александра, 10 класс", votes: 22 }
@@ -628,62 +898,106 @@
     }
     let ideas = loadIdeas();
     function renderIdeas() {
-      document.getElementById("ideasList").innerHTML = ideas.map(item => `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;background:var(--white);border:1.5px solid var(--border);">
-          <div><div style="font-size:15px;font-weight:800;color:var(--dark);">${item.title}</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">Предложил(а): ${item.author}</div></div>
-          <button type="button" class="btn btn-outline btn-sm" onclick="voteIdea(${item.id})">👍 ${item.votes}</button>
-        </div>`).join("");
+      const listEl = document.getElementById("ideasList");
+      if (listEl) {
+        listEl.innerHTML = ideas.map(item => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;background:var(--white);border:1.5px solid var(--border);">
+            <div><div style="font-size:15px;font-weight:800;color:var(--dark);">${item.title}</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">Предложил(а): ${item.author}</div></div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="voteIdea(${item.id})">👍 ${item.votes}</button>
+              <button type="button" class="btn btn-outline btn-sm danger admin-only" onclick="deleteIdea(${item.id})">🗑️</button>
+            </div>
+          </div>`).join("");
+      }
     }
     function voteIdea(id) {
       const target = ideas.find(i => i.id === id);
-      if (target) { target.votes += 1; localStorage.setItem(LS_IDEAS, JSON.stringify(ideas)); renderIdeas(); }
+      if (target) {
+        target.votes += 1;
+        try { localStorage.setItem(LS_IDEAS, JSON.stringify(ideas)); } catch (e) {}
+        renderIdeas();
+      }
     }
-    document.getElementById("ideaForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const title = document.getElementById("ideaTitle").value.trim(), author = document.getElementById("ideaAuthor").value.trim();
-      if (!title || !author) return;
-      ideas.unshift({ id: Date.now(), title, author, votes: 1 });
-      localStorage.setItem(LS_IDEAS, JSON.stringify(ideas));
-      e.target.reset();
+    function deleteIdea(id) {
+      if (!confirm("Удалить эту идею?")) return;
+      ideas = ideas.filter(i => i.id !== id);
+      try { localStorage.setItem(LS_IDEAS, JSON.stringify(ideas)); } catch (e) {}
       renderIdeas();
-    });
+    }
+    const ideaForm = document.getElementById("ideaForm");
+    if (ideaForm) {
+      ideaForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const titleInput = document.getElementById("ideaTitle");
+        const authorInput = document.getElementById("ideaAuthor");
+        if (!titleInput || !authorInput) return;
+        const title = titleInput.value.trim(), author = authorInput.value.trim();
+        if (!title || !author) return;
+        ideas.unshift({ id: Date.now(), title, author, votes: 1 });
+        try { localStorage.setItem(LS_IDEAS, JSON.stringify(ideas)); } catch (e) {}
+        e.target.reset();
+        renderIdeas();
+      });
+    }
+
+    // Participants
     function getInitials(name) { return (name || "?").trim().slice(0, 2).toUpperCase(); }
     function renderParticipants() {
-      document.getElementById("pTotalCount").textContent = participants.length;
-      document.getElementById("heroParticipantsCount").textContent = participants.length;
-      document.getElementById("pLeaderCount").textContent = participants.filter(p => p.isLeader).length;
-      document.getElementById("pDirectionFilters").innerHTML = SITE_CONFIG.PARTICIPANT_DIRECTIONS.map(dir => {
-        const count = dir === "Все" ? participants.length : participants.filter(p => p.direction === dir).length;
-        return `<button type="button" class="tab-btn ${pDirection === dir ? "active" : ""}" onclick="setPDirection('${dir}')">${dir} (${count})</button>`;
-      }).join("");
+      const totalEl = document.getElementById("pTotalCount");
+      if (totalEl) totalEl.textContent = participants.length;
+      const heroCountEl = document.getElementById("heroParticipantsCount");
+      if (heroCountEl) heroCountEl.textContent = participants.length;
+      const leaderCountEl = document.getElementById("pLeaderCount");
+      if (leaderCountEl) leaderCountEl.textContent = participants.filter(p => p.isLeader).length;
+
+      const dirFiltersEl = document.getElementById("pDirectionFilters");
+      if (dirFiltersEl) {
+        dirFiltersEl.innerHTML = SITE_CONFIG.PARTICIPANT_DIRECTIONS.map(dir => {
+          const count = dir === "Все" ? participants.length : participants.filter(p => p.direction === dir).length;
+          return `<button type="button" class="tab-btn ${pDirection === dir ? "active" : ""}" onclick="setPDirection('${dir}')">${dir} (${count})</button>`;
+        }).join("");
+      }
+
       const q = pSearch.toLowerCase().trim();
       const filtered = participants.filter(p => (pDirection === "Все" || p.direction === pDirection) && (!q || [p.name, p.grade, p.role, p.direction, p.bio].join(" ").toLowerCase().includes(q)));
-      document.getElementById("pShownCount").textContent = `Показано: ${filtered.length}`;
-      if (!filtered.length) {
-        document.getElementById("participantsGrid").innerHTML = `<div style="grid-column:1/-1;padding:36px;text-align:center;color:var(--muted);background:var(--surface);border-radius:20px;">Никого не найдено. Попробуй изменить поиск или фильтр.</div>`;
-        return;
-      }
-      document.getElementById("participantsGrid").innerHTML = filtered.map(p => `
-        <article class="p-card">
-          <div class="p-photo-wrap">
-            ${p.photo ? `<img src="${p.photo}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="p-avatar-fallback" style="display:none;">${getInitials(p.name)}</div>` : `<div class="p-avatar-fallback">${getInitials(p.name)}</div>`}
-            ${p.isLeader ? `<span class="p-leader-badge">👑 Лидер</span>` : ""}
-          </div>
-          <div class="p-card-body">
-            <div class="p-card-top"><h3 class="p-name">${p.name}</h3><span class="p-grade">${p.grade}</span></div>
-            <div class="p-role-line">${p.role} · ${p.direction}</div>
-            <p class="p-bio">${p.bio || ""}</p>
-            <div class="p-card-actions admin-only">
-              <button type="button" class="p-action-btn" onclick="triggerQuickPhoto(${p.id})">Фото</button>
-              <button type="button" class="p-action-btn" onclick="openParticipantModal(${p.id})">Изменить</button>
-              ${p.photo ? `<button type="button" class="p-action-btn danger" onclick="removeParticipantPhoto(${p.id})">Убрать фото</button>` : ""}
-              <button type="button" class="p-action-btn danger" onclick="deleteParticipant(${p.id})">Удалить</button>
+      
+      const shownCountEl = document.getElementById("pShownCount");
+      if (shownCountEl) shownCountEl.textContent = `Показано: ${filtered.length}`;
+
+      const gridEl = document.getElementById("participantsGrid");
+      if (gridEl) {
+        if (!filtered.length) {
+          gridEl.innerHTML = `<div style="grid-column:1/-1;padding:36px;text-align:center;color:var(--muted);background:var(--surface);border-radius:20px;">Никого не найдено. Попробуй изменить поиск или фильтр.</div>`;
+          return;
+        }
+        gridEl.innerHTML = filtered.map(p => `
+          <article class="p-card">
+            <div class="p-photo-wrap" onclick="openDetailModal('participant', ${p.id})">
+              ${p.photo ? `<img src="${p.photo}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="p-avatar-fallback" style="display:none;">${getInitials(p.name)}</div>` : `<div class="p-avatar-fallback">${getInitials(p.name)}</div>`}
+              ${p.isLeader ? `<span class="p-leader-badge">👑 Лидер</span>` : ""}
             </div>
-          </div>
-        </article>`).join("");
+            <div class="p-card-body">
+              <div class="p-card-top"><h3 class="p-name" onclick="openDetailModal('participant', ${p.id})">${p.name}</h3><span class="p-grade">${p.grade}</span></div>
+              <div class="p-role-line">${p.role} · ${p.direction}</div>
+              <p class="p-bio">${p.bio || ""}</p>
+              <div style="margin-top:4px;">
+                <span onclick="openDetailModal('participant', ${p.id})" style="font-size:12px;font-weight:700;color:var(--red);cursor:pointer;text-decoration:underline;">Читать полностью →</span>
+              </div>
+              <div class="p-card-actions admin-only">
+                <button type="button" class="p-action-btn" onclick="triggerQuickPhoto(${p.id})">Фото</button>
+                <button type="button" class="p-action-btn" onclick="openParticipantModal(${p.id})">Изменить</button>
+                ${p.photo ? `<button type="button" class="p-action-btn danger" onclick="removeParticipantPhoto(${p.id})">Убрать фото</button>` : ""}
+                <button type="button" class="p-action-btn danger" onclick="deleteParticipant(${p.id})">Удалить</button>
+              </div>
+            </div>
+          </article>`).join("");
+      }
     }
     function setPDirection(dir) { pDirection = dir; renderParticipants(); }
-    document.getElementById("pSearchInput").addEventListener("input", (e) => { pSearch = e.target.value; renderParticipants(); });
+    const pSearchInput = document.getElementById("pSearchInput");
+    if (pSearchInput) {
+      pSearchInput.addEventListener("input", (e) => { pSearch = e.target.value; renderParticipants(); });
+    }
     function compressImage(file, callback) {
       const reader = new FileReader();
       reader.onload = (e) => {
@@ -692,79 +1006,292 @@
           const maxW = 480, scale = img.width > maxW ? maxW / img.width : 1;
           const canvas = document.createElement("canvas");
           canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
-          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          callback(canvas.toDataURL("image/jpeg", 0.78));
+          const ctx = canvas.getContext("2d");
+          if (ctx) {
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            callback(canvas.toDataURL("image/jpeg", 0.78));
+          }
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
-    function triggerQuickPhoto(id) { quickPhotoTargetId = id; document.getElementById("quickPhotoInput").click(); }
-    document.getElementById("quickPhotoInput").addEventListener("change", (e) => {
-      const file = e.target.files[0]; if (!file || quickPhotoTargetId === null) return;
-      compressImage(file, (dataUrl) => { const target = participants.find(p => p.id === quickPhotoTargetId); if (target) { target.photo = dataUrl; saveParticipants(); renderParticipants(); } e.target.value = ""; });
-    });
+    function triggerQuickPhoto(id) { quickPhotoTargetId = id; const fileInput = document.getElementById("quickPhotoInput"); if (fileInput) fileInput.click(); }
+    const quickPhotoInput = document.getElementById("quickPhotoInput");
+    if (quickPhotoInput) {
+      quickPhotoInput.addEventListener("change", (e) => {
+        const file = e.target.files[0]; if (!file || quickPhotoTargetId === null) return;
+        compressImage(file, (dataUrl) => { const target = participants.find(p => p.id === quickPhotoTargetId); if (target) { target.photo = dataUrl; saveParticipants(); renderParticipants(); } e.target.value = ""; });
+      });
+    }
     function removeParticipantPhoto(id) { const target = participants.find(p => p.id === id); if (target) { target.photo = ""; saveParticipants(); renderParticipants(); } }
     function deleteParticipant(id) { if (!confirm("Удалить участника из списка?")) return; participants = participants.filter(p => p.id !== id); saveParticipants(); renderParticipants(); }
     function openParticipantModal(id = null) {
-      modalTempPhoto = null; document.getElementById("pInputPhotoFile").value = "";
+      modalTempPhoto = null; 
+      const photoFileInput = document.getElementById("pInputPhotoFile");
+      if (photoFileInput) photoFileInput.value = "";
       if (id) {
         const p = participants.find(x => x.id === id); if (!p) return;
-        document.getElementById("pModalTitle").textContent = "Изменить участника";
-        document.getElementById("pEditId").value = p.id; document.getElementById("pInputName").value = p.name;
-        document.getElementById("pInputGrade").value = p.grade; document.getElementById("pInputDirection").value = p.direction;
-        document.getElementById("pInputRole").value = p.role; document.getElementById("pInputBio").value = p.bio || "";
-        document.getElementById("pInputLeader").checked = !!p.isLeader; modalTempPhoto = p.photo || "";
-        if (p.photo) { document.getElementById("pPhotoPreview").src = p.photo; document.getElementById("pPhotoPreviewWrap").style.display = "flex"; }
-        else { document.getElementById("pPhotoPreviewWrap").style.display = "none"; }
+        const titleEl = document.getElementById("pModalTitle"); if (titleEl) titleEl.textContent = "Изменить участника";
+        const editIdEl = document.getElementById("pEditId"); if (editIdEl) editIdEl.value = p.id;
+        const nameEl = document.getElementById("pInputName"); if (nameEl) nameEl.value = p.name;
+        const gradeEl = document.getElementById("pInputGrade"); if (gradeEl) gradeEl.value = p.grade;
+        const dirEl = document.getElementById("pInputDirection"); if (dirEl) dirEl.value = p.direction;
+        const roleEl = document.getElementById("pInputRole"); if (roleEl) roleEl.value = p.role;
+        const bioEl = document.getElementById("pInputBio"); if (bioEl) bioEl.value = p.bio || "";
+        const leaderEl = document.getElementById("pInputLeader"); if (leaderEl) leaderEl.checked = !!p.isLeader;
+        modalTempPhoto = p.photo || "";
+        const previewWrap = document.getElementById("pPhotoPreviewWrap");
+        const previewImg = document.getElementById("pPhotoPreview");
+        if (p.photo && previewImg && previewWrap) {
+          previewImg.src = p.photo; previewWrap.style.display = "flex";
+        } else if (previewWrap) {
+          previewWrap.style.display = "none";
+        }
       } else {
-        document.getElementById("pModalTitle").textContent = "Добавить участника"; document.getElementById("pEditId").value = "";
-        document.getElementById("participantForm").reset(); document.getElementById("pPhotoPreviewWrap").style.display = "none";
+        const titleEl = document.getElementById("pModalTitle"); if (titleEl) titleEl.textContent = "Добавить участника";
+        const editIdEl = document.getElementById("pEditId"); if (editIdEl) editIdEl.value = "";
+        const form = document.getElementById("participantForm"); if (form) form.reset();
+        const previewWrap = document.getElementById("pPhotoPreviewWrap"); if (previewWrap) previewWrap.style.display = "none";
       }
-      document.getElementById("participantModal").classList.add("open");
+      const modal = document.getElementById("participantModal");
+      if (modal) modal.classList.add("open");
     }
-    function closeParticipantModal() { document.getElementById("participantModal").classList.remove("open"); }
-    function clearModalPhoto() { modalTempPhoto = ""; document.getElementById("pInputPhotoFile").value = ""; document.getElementById("pPhotoPreviewWrap").style.display = "none"; }
-    document.getElementById("pInputPhotoFile").addEventListener("change", (e) => {
-      const file = e.target.files[0]; if (!file) return;
-      compressImage(file, (dataUrl) => { modalTempPhoto = dataUrl; document.getElementById("pPhotoPreview").src = dataUrl; document.getElementById("pPhotoPreviewWrap").style.display = "flex"; });
-    });
-    document.getElementById("participantForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const editId = document.getElementById("pEditId").value;
-      const data = { name: document.getElementById("pInputName").value.trim(), grade: document.getElementById("pInputGrade").value.trim(), direction: document.getElementById("pInputDirection").value, role: document.getElementById("pInputRole").value.trim(), bio: document.getElementById("pInputBio").value.trim(), isLeader: document.getElementById("pInputLeader").checked, photo: modalTempPhoto !== null ? modalTempPhoto : "" };
-      if (editId) { const idx = participants.findIndex(p => String(p.id) === String(editId)); if (idx !== -1) participants[idx] = { ...participants[idx], ...data }; }
-      else { participants.push({ id: Date.now(), ...data }); }
-      saveParticipants(); renderParticipants(); closeParticipantModal();
-    });
-    function exportParticipantsJson() { const blob = new Blob([JSON.stringify(participants, null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "participants.json"; a.click(); }
-    document.getElementById("importJsonInput").addEventListener("change", (e) => {
-      const file = e.target.files[0]; if (!file) return; const reader = new FileReader();
-      reader.onload = (ev) => { try { const parsed = JSON.parse(ev.target.result); if (Array.isArray(parsed)) { participants = parsed; saveParticipants(); renderParticipants(); } } catch (err) { alert("Ошибка чтения JSON-файла."); } };
-      reader.readAsText(file);
-    });
+    function closeParticipantModal() { const modal = document.getElementById("participantModal"); if (modal) modal.classList.remove("open"); }
+    function clearModalPhoto() {
+      modalTempPhoto = ""; 
+      const fileInput = document.getElementById("pInputPhotoFile"); if (fileInput) fileInput.value = "";
+      const previewWrap = document.getElementById("pPhotoPreviewWrap"); if (previewWrap) previewWrap.style.display = "none";
+    }
+    const pInputPhotoFile = document.getElementById("pInputPhotoFile");
+    if (pInputPhotoFile) {
+      pInputPhotoFile.addEventListener("change", (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        compressImage(file, (dataUrl) => {
+          modalTempPhoto = dataUrl;
+          const previewImg = document.getElementById("pPhotoPreview");
+          const previewWrap = document.getElementById("pPhotoPreviewWrap");
+          if (previewImg && previewWrap) {
+            previewImg.src = dataUrl; previewWrap.style.display = "flex";
+          }
+        });
+      });
+    }
+    const participantForm = document.getElementById("participantForm");
+    if (participantForm) {
+      participantForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const editIdEl = document.getElementById("pEditId");
+        const editId = editIdEl ? editIdEl.value : "";
+        const nameVal = document.getElementById("pInputName")?.value.trim() || "";
+        const gradeVal = document.getElementById("pInputGrade")?.value.trim() || "";
+        const dirVal = document.getElementById("pInputDirection")?.value || "Совет Первых";
+        const roleVal = document.getElementById("pInputRole")?.value.trim() || "";
+        const bioVal = document.getElementById("pInputBio")?.value.trim() || "";
+        const leaderVal = document.getElementById("pInputLeader")?.checked || false;
+
+        const data = {
+          name: nameVal,
+          grade: gradeVal,
+          direction: dirVal,
+          role: roleVal,
+          bio: bioVal,
+          isLeader: leaderVal,
+          photo: modalTempPhoto !== null ? modalTempPhoto : ""
+        };
+        if (editId) {
+          const idx = participants.findIndex(p => String(p.id) === String(editId));
+          if (idx !== -1) participants[idx] = { ...participants[idx], ...data };
+        } else {
+          participants.push({ id: Date.now(), ...data });
+        }
+        saveParticipants(); renderParticipants(); closeParticipantModal();
+      });
+    }
+    function exportParticipantsJson() {
+      const blob = new Blob([JSON.stringify(participants, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "participants.json"; a.click();
+    }
+    const importJsonInput = document.getElementById("importJsonInput");
+    if (importJsonInput) {
+      importJsonInput.addEventListener("change", (e) => {
+        const file = e.target.files[0]; if (!file) return; const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (Array.isArray(parsed)) { participants = parsed; saveParticipants(); renderParticipants(); }
+          } catch (err) { alert("Ошибка чтения JSON-файла."); }
+        };
+        reader.readAsText(file);
+      });
+    }
     function copyConfigCode() {
-      const code = "PARTICIPANTS: " + JSON.stringify(participants, null, 2) + ",";
-      navigator.clipboard.writeText(code).then(() => alert("Готовый массив PARTICIPANTS скопирован в буфер обмена!")).catch(() => alert("Не удалось скопировать автоматически — используй Экспорт JSON."));
+      const code = "STAND_CARDS: " + JSON.stringify(standCards, null, 2) + ",\nPARTICIPANTS: " + JSON.stringify(participants, null, 2) + ",";
+      navigator.clipboard.writeText(code).then(() => alert("Код конфигурации скопирован в буфер обмена!")).catch(() => alert("Не удалось скопировать автоматически."));
     }
-    function resetParticipants() { if (!confirm("Сбросить список участников к исходному из кода сайта?")) return; localStorage.removeItem(LS_PARTICIPANTS); participants = JSON.parse(JSON.stringify(SITE_CONFIG.PARTICIPANTS)); renderParticipants(); }
+    function resetParticipants() {
+      if (!confirm("Сбросить список участников к исходному из кода сайта?")) return;
+      localStorage.removeItem(LS_PARTICIPANTS);
+      participants = JSON.parse(JSON.stringify(SITE_CONFIG.PARTICIPANTS));
+      renderParticipants();
+    }
+
+    // Admin & GitHub Sync (Security: Token in sessionStorage only, wiped on logout)
     function isAdmin() { return sessionStorage.getItem("pervie_admin_logged_in") === "1"; }
-    function updateAdminUI() { const active = isAdmin(); document.body.classList.toggle("is-admin", active); const btn = document.getElementById("adminFooterBtn"); if (btn) btn.textContent = active ? "🔓 Админ (вкл)" : "🔒 Администратор"; }
-    function openAdminModal() {
-      if (isAdmin()) { document.getElementById("adminModalTitle").textContent = "Режим администратора"; document.getElementById("adminPanelActive").style.display = "block"; document.getElementById("adminLoginForm").style.display = "none"; }
-      else { document.getElementById("adminModalTitle").textContent = "Вход администратора"; document.getElementById("adminPanelActive").style.display = "none"; document.getElementById("adminLoginForm").style.display = "block"; }
-      document.getElementById("adminModal").classList.add("open");
+    function updateAdminUI() {
+      const active = isAdmin();
+      document.body.classList.toggle("is-admin", active);
+      const btn = document.getElementById("adminFooterBtn");
+      if (btn) btn.textContent = active ? "🔓 Админ (вкл)" : "🔒 Администратор";
     }
-    function closeAdminModal() { document.getElementById("adminModal").classList.remove("open"); }
-    function logoutAdmin() { sessionStorage.removeItem("pervie_admin_logged_in"); updateAdminUI(); closeAdminModal(); }
-    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const p = document.getElementById("adminLoginPass").value, err = document.getElementById("adminLoginError");
-      if (p === ADMIN_PASSWORD) { sessionStorage.setItem("pervie_admin_logged_in", "1"); document.getElementById("adminLoginPass").value = ""; err.style.display = "none"; updateAdminUI(); closeAdminModal(); }
-      else { err.textContent = "Неверный пароль."; err.style.display = "block"; }
-    });
-    updateAdminUI(); renderStand(); renderChecklist(); renderIdeas(); renderParticipants();
-    if (window.location.hash === "#participants") { navigateTo("participants"); }
+    function openAdminModal() {
+      if (isAdmin()) {
+        const title = document.getElementById("adminModalTitle"); if (title) title.textContent = "Режим администратора";
+        const panel = document.getElementById("adminPanelActive"); if (panel) panel.style.display = "block";
+        const form = document.getElementById("adminLoginForm"); if (form) form.style.display = "none";
+        
+        // Load settings from sessionStorage (not localStorage) so token is never permanently stored on disk
+        try {
+          const settings = JSON.parse(sessionStorage.getItem("pravokhetta_github_settings") || "{}");
+          if (settings.owner) document.getElementById("ghOwner").value = settings.owner;
+          if (settings.repo) document.getElementById("ghRepo").value = settings.repo;
+          if (settings.branch) document.getElementById("ghBranch").value = settings.branch;
+          if (settings.path) document.getElementById("ghPath").value = settings.path;
+          if (settings.token) document.getElementById("ghToken").value = settings.token;
+        } catch (e) {}
+      } else {
+        const title = document.getElementById("adminModalTitle"); if (title) title.textContent = "Вход администратора";
+        const panel = document.getElementById("adminPanelActive"); if (panel) panel.style.display = "none";
+        const form = document.getElementById("adminLoginForm"); if (form) form.style.display = "block";
+      }
+      const modal = document.getElementById("adminModal");
+      if (modal) modal.classList.add("open");
+    }
+    function closeAdminModal() { const modal = document.getElementById("adminModal"); if (modal) modal.classList.remove("open"); }
+    function logoutAdmin() { 
+      sessionStorage.removeItem("pervie_admin_logged_in"); 
+      sessionStorage.removeItem("pravokhetta_github_settings"); // Securely wipe token from session memory
+      updateAdminUI(); 
+      closeAdminModal(); 
+    }
+
+    const adminLoginForm = document.getElementById("adminLoginForm");
+    if (adminLoginForm) {
+      adminLoginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const passInput = document.getElementById("adminLoginPass");
+        const err = document.getElementById("adminLoginError");
+        const p = passInput ? passInput.value : "";
+        if (p === ADMIN_PASSWORD) {
+          sessionStorage.setItem("pervie_admin_logged_in", "1");
+          if (passInput) passInput.value = "";
+          if (err) err.style.display = "none";
+          updateAdminUI(); openAdminModal();
+        } else {
+          if (err) { err.textContent = "Неверный пароль."; err.style.display = "block"; }
+        }
+      });
+    }
+
+    function saveGitHubSettings() {
+      const owner = document.getElementById("ghOwner").value.trim();
+      const repo = document.getElementById("ghRepo").value.trim();
+      const branch = document.getElementById("ghBranch").value.trim() || "main";
+      const path = document.getElementById("ghPath").value.trim() || "index.html";
+      const token = document.getElementById("ghToken").value.trim();
+
+      const settings = { owner, repo, branch, path, token };
+      // Store ONLY in sessionStorage so token is wiped automatically when browser session closes or admin logs out
+      sessionStorage.setItem("pravokhetta_github_settings", JSON.stringify(settings));
+      alert("Настройки GitHub сохранены в сеансе!");
+    }
+
+    async function syncToGitHub() {
+      const settings = JSON.parse(sessionStorage.getItem("pravokhetta_github_settings") || "{}");
+      const { owner, repo, branch = "main", path = "index.html", token } = settings;
+      if (!owner || !repo || !token) {
+        alert("Заполните владельца репозитория, имя репозитория и GitHub Token в панели администратора!");
+        return;
+      }
+      if (!confirm(`Опубликовать актуальную версию сайта в репозиторий ${owner}/${repo} (${branch})?`)) return;
+
+      const statusEl = document.getElementById("githubSyncStatus");
+      if (statusEl) statusEl.textContent = "Подключение к GitHub...";
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+        
+        const getRes = await fetch(apiUrl + `?ref=${branch}`, {
+          headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" }
+        });
+        if (!getRes.ok) throw new Error("Не удалось получить файл с GitHub. Проверьте токен и название репозитория.");
+        const fileData = await getRes.json();
+        const sha = fileData.sha;
+
+        let htmlContent = "";
+        try {
+          const bytes = Uint8Array.from(atob(fileData.content), c => c.charCodeAt(0));
+          htmlContent = new TextDecoder("utf-8").decode(bytes);
+        } catch (e) {
+          htmlContent = document.documentElement.outerHTML;
+        }
+
+        const standCardsStr = JSON.stringify(standCards, null, 4);
+        const participantsStr = JSON.stringify(participants, null, 4);
+
+        htmlContent = htmlContent.replace(/STAND_CARDS:\s*\[[\s\S]*?\](?=\s*,\s*PARTICIPANTS)/, `STAND_CARDS: ${standCardsStr}`);
+        htmlContent = htmlContent.replace(/PARTICIPANTS:\s*\[[\s\S]*?\](?=\s*,\s*PARTICIPANT_DIRECTIONS)/, `PARTICIPANTS: ${participantsStr}`);
+
+        const utf8Bytes = new TextEncoder().encode(htmlContent);
+        let binaryStr = "";
+        for (let i = 0; i < utf8Bytes.byteLength; i++) {
+          binaryStr += String.fromCharCode(utf8Bytes[i]);
+        }
+        const base64Content = btoa(binaryStr);
+
+        if (statusEl) statusEl.textContent = "Отправка коммита на GitHub...";
+
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            "Authorization": `Bearer ${token}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: "Обновление цифрового стенда (Движение Первых)",
+            content: base64Content,
+            sha: sha,
+            branch: branch
+          })
+        });
+
+        if (!putRes.ok) {
+          const errJson = await putRes.json();
+          throw new Error(errJson.message || "Ошибка отправки коммита");
+        }
+
+        if (statusEl) statusEl.textContent = "✅ Успешно опубликовано на GitHub!";
+        alert("Сайт успешно обновлен и отправлен на GitHub! Изменения появятся на GitHub Pages через 1–2 минуты.");
+      } catch (err) {
+        console.error(err);
+        if (statusEl) statusEl.textContent = "❌ Ошибка: " + err.message;
+        alert("Ошибка публикации: " + err.message);
+      }
+    }
+
+    try {
+      updateAdminUI();
+      renderStand();
+      renderChecklist();
+      renderIdeas();
+      renderParticipants();
+      if (window.location.hash === "#participants") {
+        navigateTo("participants");
+      }
+    } catch (err) {
+      console.error("Initialization error:", err);
+    }
   </script>
 </body>
 </html>
