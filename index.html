@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="build" content="2026-12-26-ideas-v5" />
+<html lang="ru"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="build" content="2026-12-26-ideas-v5">
   <title>Движение Первых — Правохеттинская школа</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style id="site-styles">
     :root {
@@ -329,11 +328,11 @@
           <form id="ideaForm" style="background:var(--surface);border:1.5px solid var(--border);border-radius:24px;padding:24px;">
             <div class="form-field">
               <label for="ideaTitle">Твоя идея</label>
-              <input id="ideaTitle" type="text" maxlength="140" placeholder="Например: Турнир по настольным играм на перемене" required />
+              <input id="ideaTitle" type="text" maxlength="140" placeholder="Например: Турнир по настольным играм на перемене" required="">
             </div>
             <div class="form-field">
               <label for="ideaAuthor">Имя и класс</label>
-              <input id="ideaAuthor" type="text" maxlength="60" placeholder="Например: Артём, 7А" required />
+              <input id="ideaAuthor" type="text" maxlength="60" placeholder="Например: Артём, 7А" required="">
             </div>
             <button type="submit" class="btn btn-primary">Отправить в банк идей</button>
             <div id="ideaFormMsg" role="status" aria-live="polite" style="display:none;margin-top:12px;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:700;"></div>
@@ -368,7 +367,7 @@
     <div class="section">
       <div class="container-app">
         <div class="p-controls">
-          <input id="pSearchInput" class="p-search-input" type="search" placeholder="Поиск по имени, классу или роли..." />
+          <input id="pSearchInput" class="p-search-input" type="search" placeholder="Поиск по имени, классу или роли...">
           <div id="pDirectionFilters" class="filter-tabs"></div>
         </div>
         <div class="p-controls-meta">
@@ -381,8 +380,8 @@
           <button type="button" class="btn btn-outline btn-sm admin-only" onclick="document.getElementById('importJsonInput').click()">Импорт JSON</button>
           <button type="button" class="btn btn-outline btn-sm admin-only" onclick="copyConfigCode()">Копировать код</button>
           <button type="button" class="btn btn-outline btn-sm admin-only" onclick="resetParticipants()">Сбросить список</button>
-          <input id="importJsonInput" type="file" accept=".json,application/json" style="display:none;" />
-          <input id="quickPhotoInput" type="file" accept="image/*" style="display:none;" />
+          <input id="importJsonInput" type="file" accept=".json,application/json" style="display:none;">
+          <input id="quickPhotoInput" type="file" accept="image/*" style="display:none;">
         </div>
         <div id="participantsGrid" class="participants-grid"></div>
       </div>
@@ -412,7 +411,7 @@
       </div>
       <h3 style="font-size:26px;font-weight:900;margin:0 0 14px;">Ты нашёл зайца!</h3>
       <div style="border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,0.14);background:#1E293B;">
-        <img src="19700.webp" alt="Заяц-пасхалка" style="width:100%;max-height:60vh;object-fit:contain;margin:0 auto;" />
+        <img src="19700.webp" alt="Заяц-пасхалка" style="width:100%;max-height:60vh;object-fit:contain;margin:0 auto;">
       </div>
     </div>
   </div>
@@ -437,15 +436,15 @@
         <button type="button" onclick="closeStandModal()" style="border:none;background:none;font-size:22px;cursor:pointer;color:var(--slate);">×</button>
       </div>
       <form id="standForm">
-        <input id="standEditIndex" type="hidden" />
+        <input id="standEditIndex" type="hidden">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
           <div class="form-field">
             <label for="standInputCode">Код карточки *</label>
-            <input id="standInputCode" type="text" required placeholder="05 / НОВОЕ" />
+            <input id="standInputCode" type="text" required="" placeholder="05 / НОВОЕ">
           </div>
           <div class="form-field">
             <label for="standInputCat">Категория *</label>
-            <select id="standInputCat" required>
+            <select id="standInputCat" required="">
               <option value="Штаб">Штаб</option>
               <option value="Ценности">Ценности</option>
               <option value="Участие">Участие</option>
@@ -455,19 +454,20 @@
         </div>
         <div class="form-field">
           <label for="standInputTitle">Заголовок *</label>
-          <input id="standInputTitle" type="text" required placeholder="Название раздела" />
+          <input id="standInputTitle" type="text" required="" placeholder="Название раздела">
         </div>
         <div class="form-field">
           <label for="standInputSubtitle">Подзаголовок *</label>
-          <input id="standInputSubtitle" type="text" required placeholder="Краткое описание суть" />
+          <input id="standInputSubtitle" type="text" required="" placeholder="Краткое описание суть">
         </div>
         <div class="form-field">
           <label for="standInputPoints">Пункты (каждый с новой строки) *</label>
-          <textarea id="standInputPoints" rows="4" required placeholder="<b>01 Пункт:</b> Описание&#10;<b>02 Пункт:</b> Описание"></textarea>
+          <textarea id="standInputPoints" rows="4" required="" placeholder="&lt;b&gt;01 Пункт:&lt;/b&gt; Описание
+&lt;b&gt;02 Пункт:&lt;/b&gt; Описание"></textarea>
         </div>
         <div class="form-field">
           <label for="standInputCta">Текст кнопки / ссылки *</label>
-          <input id="standInputCta" type="text" required placeholder="Подробнее →" />
+          <input id="standInputCta" type="text" required="" placeholder="Подробнее →">
         </div>
         <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px;">
           <button type="button" class="btn btn-outline btn-sm" onclick="closeStandModal()">Отмена</button>
@@ -483,19 +483,19 @@
         <button type="button" onclick="closeParticipantModal()" style="border:none;background:none;font-size:22px;cursor:pointer;color:var(--slate);">×</button>
       </div>
       <form id="participantForm">
-        <input id="pEditId" type="hidden" />
+        <input id="pEditId" type="hidden">
         <div class="form-field">
           <label for="pInputName">Имя *</label>
-          <input id="pInputName" type="text" required placeholder="Например: Анжелика" />
+          <input id="pInputName" type="text" required="" placeholder="Например: Анжелика">
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
           <div class="form-field">
             <label for="pInputGrade">Класс *</label>
-            <input id="pInputGrade" type="text" required placeholder="8 класс" />
+            <input id="pInputGrade" type="text" required="" placeholder="8 класс">
           </div>
           <div class="form-field">
             <label for="pInputDirection">Направление *</label>
-            <select id="pInputDirection" required>
+            <select id="pInputDirection" required="">
               <option value="Совет Первых">Совет Первых</option>
               <option value="Медиа">Медиа</option>
               <option value="Спорт">Спорт</option>
@@ -505,7 +505,7 @@
         </div>
         <div class="form-field">
           <label for="pInputRole">Роль *</label>
-          <input id="pInputRole" type="text" required placeholder="Председатель / Медиацентр / Эколог" />
+          <input id="pInputRole" type="text" required="" placeholder="Председатель / Медиацентр / Эколог">
         </div>
         <div class="form-field">
           <label for="pInputBio">Краткое описание</label>
@@ -513,15 +513,15 @@
         </div>
         <div class="form-field">
           <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-            <input id="pInputLeader" type="checkbox" style="width:auto;" />
+            <input id="pInputLeader" type="checkbox" style="width:auto;">
             Отметить значком «Лидер»
           </label>
         </div>
         <div class="form-field">
           <label for="pInputPhotoFile">Загрузить фото с устройства (сжимается автоматически)</label>
-          <input id="pInputPhotoFile" type="file" accept="image/*" />
+          <input id="pInputPhotoFile" type="file" accept="image/*">
           <div id="pPhotoPreviewWrap" style="display:none;margin-top:8px;align-items:center;gap:12px;">
-            <img id="pPhotoPreview" src="" alt="Предпросмотр" style="width:72px;height:90px;object-fit:cover;object-position:50% 18%;border-radius:10px;border:1px solid var(--border);" />
+            <img id="pPhotoPreview" src="" alt="Предпросмотр" style="width:72px;height:90px;object-fit:cover;object-position:50% 18%;border-radius:10px;border:1px solid var(--border);">
             <button type="button" class="p-action-btn danger" onclick="clearModalPhoto()">Убрать фото</button>
           </div>
         </div>
@@ -541,7 +541,7 @@
       <form id="adminLoginForm">
         <div class="form-field">
           <label for="adminLoginPass">Введи пароль администратора</label>
-          <input id="adminLoginPass" type="password" required placeholder="Пароль" />
+          <input id="adminLoginPass" type="password" required="" placeholder="Пароль">
         </div>
         <div id="adminLoginError" style="color:#DC2626;font-size:13px;font-weight:700;margin-bottom:10px;display:none;"></div>
         <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">Войти</button>
@@ -550,30 +550,30 @@
         <p style="font-size:14px;color:var(--slate);margin:0 0 16px;">
           Режим администратора <strong>включён</strong>. Теперь доступны добавление, изменение и удаление разделов, участников и идей.
         </p>
-        <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;" />
+        <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;">
         <h4 style="font-size:16px;font-weight:900;margin:0 0 10px;color:var(--dark);">Публикация на GitHub</h4>
         <p style="font-size:13px;color:var(--muted);margin:0 0 12px;">Репозиторий и ветка уже заполнены. Вставь только GitHub Token (PAT) с правом <strong>Contents: Read and write</strong> для этого репозитория. Токен хранится <strong>только в сессии браузера</strong> и стирается при выходе из админки или закрытии вкладки.</p>
         <div class="form-field">
           <label for="ghOwner">Владелец репозитория (username)</label>
-          <input id="ghOwner" type="text" value="kybebe65-beep" placeholder="например: kybebe65-beep" />
+          <input id="ghOwner" type="text" value="kybebe65-beep" placeholder="например: kybebe65-beep">
         </div>
         <div class="form-field">
           <label for="ghRepo">Имя репозитория (repo)</label>
-          <input id="ghRepo" type="text" value="Pervye.github.io" placeholder="например: Pervye.github.io" />
+          <input id="ghRepo" type="text" value="Pervye.github.io" placeholder="например: Pervye.github.io">
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <div class="form-field">
             <label for="ghBranch">Ветка</label>
-            <input id="ghBranch" type="text" value="main" />
+            <input id="ghBranch" type="text" value="main">
           </div>
           <div class="form-field">
             <label for="ghPath">Путь к файлу</label>
-            <input id="ghPath" type="text" value="index.html" />
+            <input id="ghPath" type="text" value="index.html">
           </div>
         </div>
         <div class="form-field">
           <label for="ghToken">GitHub Personal Access Token (PAT)</label>
-          <input id="ghToken" type="password" placeholder="ghp_... или github_pat_..." autocomplete="off" />
+          <input id="ghToken" type="password" placeholder="ghp_... или github_pat_..." autocomplete="off">
         </div>
         <div id="githubSyncStatus" style="font-size:13px;font-weight:700;color:var(--red);margin-bottom:12px;"></div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
@@ -606,268 +606,279 @@
     const SITE_CONFIG = {
       links: { vk: "https://vk.com/hettaschool", telegram: "https://t.me/hettapervyh", portal: "https://будьвдвижении.рф" },
       STAND_CARDS: [
-    {
-        "code": "01 / СВЯЗЬ",
-        "cat": "Штаб",
-        "title": "Мы на связи 24/7",
-        "subtitle": "Штаб первички Правохеттинской школы",
-        "points": [
-            "<b>01 Штаб в школе: Кабинет педагога-организатора на перемене.</b>",
-            "<b>02 Онлайн-центр: Афиши, фото и опросы в группе ВК и Telegram.</b>",
-            "<b>03 Без спама: Только реальные движухи, поездки и конкурсы.</b>"
-        ],
-        "cta": "Чат ВК и Telegram"
-    },
-    {
-        "code": "02 / ТАЙМИНГ",
-        "cat": "Штаб",
-        "title": "Календарь Первых",
-        "subtitle": "Главные события месяца и недели",
-        "points": [
-            "<b>01 Понедельник:</b> Сбор Совета Первых школы — планируем неделю.",
-            "<b>02 Всероссийские акции:</b> Участвуем в федеральных проектах каждый месяц.",
-            "<b>03 Кармашек афиши:</b> Свежое расписание смотри в кармашке справа."
-        ],
-        "cta": "Афиша на будьвдвижении.рф"
-    },
-    {
-        "code": "03 / ДНК ДВИЖЕНИЯ",
-        "cat": "Ценности",
-        "title": "Ценности и 12 треков",
-        "subtitle": "Выбирай направление и прокачивайся",
-        "points": [
-            "<b>01 Фундамент:</b> Дружба, патриотизм, добро, труд и память.",
-            "<b>02 12 направлений:</b> Медиа, наука, спорт, волонтёрство, туризм, IT.",
-            "<b>03 Автор проекта:</b> Не просто зритель — создавай свои события."
-        ],
-        "cta": "Все 12 треков"
-    },
-    {
-        "code": "04 / ПАМЯТЬ",
-        "cat": "Ценности",
-        "title": "Гордимся и помним",
-        "subtitle": "Связь поколений и история Ямала",
-        "points": [
-            "<b>01 Хранители истории:</b> Изучаем прошлое Надымского района и посёлка.",
-            "<b>02 Помощь рядом:</b> Поддерживаем ветеранов и семьи героев СВО.",
-            "<b>03 Не «на отвали»:</b> Реальные добрые дела вместо формальных отчётов."
-        ],
-        "cta": "Проект «Хранители истории»"
-    },
-    {
-        "code": "V01 / УЧАСТИЕ",
-        "cat": "Участие",
-        "title": "Как стать Первым",
-        "subtitle": "3 шага в команду школы",
-        "points": [
-            "<b>01 Зайди на сайт:</b> Открой портал будьвдвижении.рф.",
-            "<b>02 Подай заявку:</b> Укажи Правохеттинскую школу.",
-            "<b>03 Приходи в штаб:</b> Включайся в ближайшее дело!"
-        ],
-        "cta": "будьвдвижении.рф"
-    },
-    {
-        "code": "V02 / ЦЕННОСТИ",
-        "cat": "Ценности",
-        "title": "Наши миссии",
-        "subtitle": "Ориентиры каждого Первого",
-        "points": [
-            "<b>01 Быть с Россией:</b> Любить родной край и знать историю.",
-            "<b>02 Быть человеком:</b> Помогать рядом и держать слово.",
-            "<b>03 Быть в движении:</b> Работать в команде и вести за собой."
-        ],
-        "cta": "Книга ценностей"
-    },
-    {
-        "code": "V03 / КОМАНДА",
-        "cat": "Участие",
-        "title": "Мы Первые",
-        "subtitle": "Актив школы в лицах",
-        "points": [
-            "<b>01 Совет Первых:</b> Лидеры классов, запускающие события.",
-            "<b>02 Наши победы:</b> Слёты Надымского района и Ямала.",
-            "<b>03 Фото месяца:</b> Свежие кадры в разделе «Участники»."
-        ],
-        "cta": "Открыть участников →",
-        "action": "participants"
-    },
-    {
-        "code": "V04 / СЕМЬЯ",
-        "cat": "Участие",
-        "title": "Родные — Любимые",
-        "subtitle": "Семейный клуб нашей школы",
-        "points": [
-            "<b>01 Вместе с семьёй:</b> Родители и старшие в нашей команде.",
-            "<b>02 Общие традиции:</b> Походы, старты и мастер-классы.",
-            "<b>03 Опыт и драйв:</b> Взрослые делятся опытом, дети — энергией."
-        ],
-        "cta": "Сообщество клуба"
-    },
-    {
-        "code": "V05 / ВОЗМОЖНОСТИ",
-        "cat": "Рост",
-        "title": "Твои возможности",
-        "subtitle": "Что даёт Движение Первых",
-        "points": [
-            "<b>01 Поездки по стране:</b> «Артек», «Океан» и форумы Ямала.",
-            "<b>02 Гранты и баллы:</b> Поддержка идей и бонусы при поступлении.",
-            "<b>03 Новые друзья:</b> Единомышленники со всей России."
-        ],
-        "cta": "Каталог проектов"
-    },
-    {
-        "code": "V06 / СОБЫТИЯ",
-        "cat": "Штаб",
-        "title": "Не пропусти",
-        "subtitle": "Горячие дедлайны недели",
-        "points": [
-            "<b>01 Акция недели:</b> Смотри афишу в кармашке ниже.",
-            "<b>02 Сбор команды:</b> Набираем сборную на районный квиз.",
-            "<b>03 Успей подать:</b> Сроки конкурсов по QR-коду."
-        ],
-        "cta": "Регистрация на акцию"
-    },
-    {
-        "code": "V07 / ИНИЦИАТИВА",
-        "cat": "Рост",
-        "title": "Делай первый шаг",
-        "subtitle": "Хватит откладывать на потом",
-        "points": [
-            "<b>01 Не «и так сойдёт»:</b> Включайся в школьную жизнь по-настоящему.",
-            "<b>02 Своя инициатива:</b> Предложи игру на перемене или квиз.",
-            "<b>03 Твой старт:</b> Большой проект начинается с 1 шага."
-        ],
-        "cta": "Чек-лист новичка"
-    },
-    {
-        "code": "V08 / САМОУПРАВЛЕНИЕ",
-        "cat": "Участие",
-        "title": "Твой голос",
-        "subtitle": "Самоуправление и банк идей",
-        "points": [
-            "<b>01 Предложи идею:</b> Кидай бланк в ящик обратной связи.",
-            "<b>02 Голосуй:</b> Решай, каким будет следующий праздник.",
-            "<b>03 Слышим каждого:</b> Все идеи разберёт Совет Первых."
-        ],
-        "cta": "Форма «Предложи идею»"
-    },
-    {
-        "code": "V09 / МЕДИА",
-        "cat": "Рост",
-        "title": "Медиацентр",
-        "subtitle": "Снимай, монтируй, будь в кадре",
-        "points": [
-            "<b>01 Репортажи:</b> Фото и клипы со всех событий школы.",
-            "<b>02 Не «на отвали»:</b> Делаем живой контент без скуки.",
-            "<b>03 Вступай в штаб:</b> Нужны фотографы, авторы и ведущие."
-        ],
-        "cta": "Медиаканал школы"
-    },
-    {
-        "code": "V10 / РАЗВИТИЕ",
-        "cat": "Рост",
-        "title": "Прокачай себя",
-        "subtitle": "Навыки будущего и курсы",
-        "points": [
-            "<b>01 Выступай ярко:</b> Ораторское искусство и защита идей.",
-            "<b>02 Лидерство:</b> Командная работа и тайм-менеджмент.",
-            "<b>03 Учись онлайн:</b> Тренинги доступны бесплатно."
-        ],
-        "cta": "Курсы Первых"
-    },
-    {
-        "code": "01 / СВЯЗЬ",
-        "cat": "Штаб",
-        "title": "dfssd",
-        "subtitle": "fdsfs",
-        "points": [
-            "<b>fdsfsfsdfsfesfd</b>"
-        ],
-        "cta": "fs"
-    }
+  {
+    "code": "01 / СВЯЗЬ",
+    "cat": "Штаб",
+    "title": "Мы на связи 24/7",
+    "subtitle": "Штаб первички Правохеттинской школы",
+    "points": [
+      "\u003cb\u003e01 Штаб в школе: Кабинет педагога-организатора на перемене.\u003c/b\u003e",
+      "\u003cb\u003e02 Онлайн-центр: Афиши, фото и опросы в группе ВК и Telegram.\u003c/b\u003e",
+      "\u003cb\u003e03 Без спама: Только реальные движухи, поездки и конкурсы.\u003c/b\u003e"
+    ],
+    "cta": "Чат ВК и Telegram"
+  },
+  {
+    "code": "02 / ТАЙМИНГ",
+    "cat": "Штаб",
+    "title": "Календарь Первых",
+    "subtitle": "Главные события месяца и недели",
+    "points": [
+      "\u003cb\u003e01 Понедельник:\u003c/b\u003e Сбор Совета Первых школы — планируем неделю.",
+      "\u003cb\u003e02 Всероссийские акции:\u003c/b\u003e Участвуем в федеральных проектах каждый месяц.",
+      "\u003cb\u003e03 Кармашек афиши:\u003c/b\u003e Свежое расписание смотри в кармашке справа."
+    ],
+    "cta": "Афиша на будьвдвижении.рф"
+  },
+  {
+    "code": "03 / ДНК ДВИЖЕНИЯ",
+    "cat": "Ценности",
+    "title": "Ценности и 12 треков",
+    "subtitle": "Выбирай направление и прокачивайся",
+    "points": [
+      "\u003cb\u003e01 Фундамент:\u003c/b\u003e Дружба, патриотизм, добро, труд и память.",
+      "\u003cb\u003e02 12 направлений:\u003c/b\u003e Медиа, наука, спорт, волонтёрство, туризм, IT.",
+      "\u003cb\u003e03 Автор проекта:\u003c/b\u003e Не просто зритель — создавай свои события."
+    ],
+    "cta": "Все 12 треков"
+  },
+  {
+    "code": "04 / ПАМЯТЬ",
+    "cat": "Ценности",
+    "title": "Гордимся и помним",
+    "subtitle": "Связь поколений и история Ямала",
+    "points": [
+      "\u003cb\u003e01 Хранители истории:\u003c/b\u003e Изучаем прошлое Надымского района и посёлка.",
+      "\u003cb\u003e02 Помощь рядом:\u003c/b\u003e Поддерживаем ветеранов и семьи героев СВО.",
+      "\u003cb\u003e03 Не «на отвали»:\u003c/b\u003e Реальные добрые дела вместо формальных отчётов."
+    ],
+    "cta": "Проект «Хранители истории»"
+  },
+  {
+    "code": "V01 / УЧАСТИЕ",
+    "cat": "Участие",
+    "title": "Как стать Первым",
+    "subtitle": "3 шага в команду школы",
+    "points": [
+      "\u003cb\u003e01 Зайди на сайт:\u003c/b\u003e Открой портал будьвдвижении.рф.",
+      "\u003cb\u003e02 Подай заявку:\u003c/b\u003e Укажи Правохеттинскую школу.",
+      "\u003cb\u003e03 Приходи в штаб:\u003c/b\u003e Включайся в ближайшее дело!"
+    ],
+    "cta": "будьвдвижении.рф"
+  },
+  {
+    "code": "V02 / ЦЕННОСТИ",
+    "cat": "Ценности",
+    "title": "Наши миссии",
+    "subtitle": "Ориентиры каждого Первого",
+    "points": [
+      "\u003cb\u003e01 Быть с Россией:\u003c/b\u003e Любить родной край и знать историю.",
+      "\u003cb\u003e02 Быть человеком:\u003c/b\u003e Помогать рядом и держать слово.",
+      "\u003cb\u003e03 Быть в движении:\u003c/b\u003e Работать в команде и вести за собой."
+    ],
+    "cta": "Книга ценностей"
+  },
+  {
+    "code": "V03 / КОМАНДА",
+    "cat": "Участие",
+    "title": "Мы Первые",
+    "subtitle": "Актив школы в лицах",
+    "points": [
+      "\u003cb\u003e01 Совет Первых:\u003c/b\u003e Лидеры классов, запускающие события.",
+      "\u003cb\u003e02 Наши победы:\u003c/b\u003e Слёты Надымского района и Ямала.",
+      "\u003cb\u003e03 Фото месяца:\u003c/b\u003e Свежие кадры в разделе «Участники»."
+    ],
+    "cta": "Открыть участников →",
+    "action": "participants"
+  },
+  {
+    "code": "V04 / СЕМЬЯ",
+    "cat": "Участие",
+    "title": "Родные — Любимые",
+    "subtitle": "Семейный клуб нашей школы",
+    "points": [
+      "\u003cb\u003e01 Вместе с семьёй:\u003c/b\u003e Родители и старшие в нашей команде.",
+      "\u003cb\u003e02 Общие традиции:\u003c/b\u003e Походы, старты и мастер-классы.",
+      "\u003cb\u003e03 Опыт и драйв:\u003c/b\u003e Взрослые делятся опытом, дети — энергией."
+    ],
+    "cta": "Сообщество клуба"
+  },
+  {
+    "code": "V05 / ВОЗМОЖНОСТИ",
+    "cat": "Рост",
+    "title": "Твои возможности",
+    "subtitle": "Что даёт Движение Первых",
+    "points": [
+      "\u003cb\u003e01 Поездки по стране:\u003c/b\u003e «Артек», «Океан» и форумы Ямала.",
+      "\u003cb\u003e02 Гранты и баллы:\u003c/b\u003e Поддержка идей и бонусы при поступлении.",
+      "\u003cb\u003e03 Новые друзья:\u003c/b\u003e Единомышленники со всей России."
+    ],
+    "cta": "Каталог проектов"
+  },
+  {
+    "code": "V06 / СОБЫТИЯ",
+    "cat": "Штаб",
+    "title": "Не пропусти",
+    "subtitle": "Горячие дедлайны недели",
+    "points": [
+      "\u003cb\u003e01 Акция недели:\u003c/b\u003e Смотри афишу в кармашке ниже.",
+      "\u003cb\u003e02 Сбор команды:\u003c/b\u003e Набираем сборную на районный квиз.",
+      "\u003cb\u003e03 Успей подать:\u003c/b\u003e Сроки конкурсов по QR-коду."
+    ],
+    "cta": "Регистрация на акцию"
+  },
+  {
+    "code": "V07 / ИНИЦИАТИВА",
+    "cat": "Рост",
+    "title": "Делай первый шаг",
+    "subtitle": "Хватит откладывать на потом",
+    "points": [
+      "\u003cb\u003e01 Не «и так сойдёт»:\u003c/b\u003e Включайся в школьную жизнь по-настоящему.",
+      "\u003cb\u003e02 Своя инициатива:\u003c/b\u003e Предложи игру на перемене или квиз.",
+      "\u003cb\u003e03 Твой старт:\u003c/b\u003e Большой проект начинается с 1 шага."
+    ],
+    "cta": "Чек-лист новичка"
+  },
+  {
+    "code": "V08 / САМОУПРАВЛЕНИЕ",
+    "cat": "Участие",
+    "title": "Твой голос",
+    "subtitle": "Самоуправление и банк идей",
+    "points": [
+      "\u003cb\u003e01 Предложи идею:\u003c/b\u003e Кидай бланк в ящик обратной связи.",
+      "\u003cb\u003e02 Голосуй:\u003c/b\u003e Решай, каким будет следующий праздник.",
+      "\u003cb\u003e03 Слышим каждого:\u003c/b\u003e Все идеи разберёт Совет Первых."
+    ],
+    "cta": "Форма «Предложи идею»"
+  },
+  {
+    "code": "V09 / МЕДИА",
+    "cat": "Рост",
+    "title": "Медиацентр",
+    "subtitle": "Снимай, монтируй, будь в кадре",
+    "points": [
+      "\u003cb\u003e01 Репортажи:\u003c/b\u003e Фото и клипы со всех событий школы.",
+      "\u003cb\u003e02 Не «на отвали»:\u003c/b\u003e Делаем живой контент без скуки.",
+      "\u003cb\u003e03 Вступай в штаб:\u003c/b\u003e Нужны фотографы, авторы и ведущие."
+    ],
+    "cta": "Медиаканал школы"
+  },
+  {
+    "code": "V10 / РАЗВИТИЕ",
+    "cat": "Рост",
+    "title": "Прокачай себя",
+    "subtitle": "Навыки будущего и курсы",
+    "points": [
+      "\u003cb\u003e01 Выступай ярко:\u003c/b\u003e Ораторское искусство и защита идей.",
+      "\u003cb\u003e02 Лидерство:\u003c/b\u003e Командная работа и тайм-менеджмент.",
+      "\u003cb\u003e03 Учись онлайн:\u003c/b\u003e Тренинги доступны бесплатно."
+    ],
+    "cta": "Курсы Первых"
+  },
+  {
+    "code": "01 / СВЯЗЬ",
+    "cat": "Штаб",
+    "title": "dfssd",
+    "subtitle": "fdsfs",
+    "points": [
+      "\u003cb\u003efdsfsfsdfsfesfd\u003c/b\u003e"
+    ],
+    "cta": "fs"
+  }
 ],
       PARTICIPANTS: [
-    {
-        "id": 1,
-        "name": "Анжелика",
-        "grade": "8 класс",
-        "direction": "Совет Первых",
-        "role": "Председатель",
-        "bio": "Координация работы первичного отделения, план мероприятий и лидерство команды.",
-        "isLeader": true,
-        "photo": "19705.jpg"
-    },
-    {
-        "id": 2,
-        "name": "Каролина",
-        "grade": "8 класс",
-        "direction": "Совет Первых",
-        "role": "Заместитель",
-        "bio": "Помощь в организации событий, поддержка актива и запуск школьных инициатив.",
-        "isLeader": true,
-        "photo": "19707.jpg"
-    },
-    {
-        "id": 3,
-        "name": "Виктория",
-        "grade": "8 класс",
-        "direction": "Совет Первых",
-        "role": "Секретарь",
-        "bio": "Организация, документы, планирование и поддержка команды Совета Первых.",
-        "isLeader": false,
-        "photo": "19711.jpg"
-    },
-    {
-        "id": 4,
-        "name": "Александра",
-        "grade": "10 класс",
-        "direction": "Медиа",
-        "role": "Медиацентр",
-        "bio": "Съёмка репортажей, монтаж клипов и создание живого контента для школы.",
-        "isLeader": false,
-        "photo": "19708.jpg"
-    },
-    {
-        "id": 5,
-        "name": "Ярослав",
-        "grade": "7 класс",
-        "direction": "Спорт",
-        "role": "Руководитель спорта",
-        "bio": "Школьные турниры, спортивные эстафеты и активный образ жизни.",
-        "isLeader": false,
-        "photo": "19709.jpg"
-    },
-    {
-        "id": 6,
-        "name": "Кирилл",
-        "grade": "9 класс",
-        "direction": "Волонтёрство",
-        "role": "Эколог",
-        "bio": "Экопривычки, раздельный сбор отходов и забота о природе посёлка.",
-        "isLeader": false,
-        "photo": "19706.jpg"
-    },
-    {
-        "id": 7,
-        "name": "Варвара",
-        "grade": "9 класс",
-        "direction": "Волонтёрство",
-        "role": "Волонтёр",
-        "bio": "Акция «Поможем хвостикам», сбор корма и поддержка приюта для животных.",
-        "isLeader": false,
-        "photo": "19710.jpg"
-    },
-    {
-        "id": 8,
-        "name": "Кирилл",
-        "grade": "7 класс",
-        "direction": "Совет Первых",
-        "role": "Глава дипломатии и международных отношений",
-        "bio": "Межклассные переговоры, дипломатические игры и международные инициативы школы.",
-        "isLeader": false,
-        "photo": "dep.jpg"
-    }
+  {
+    "id": 1,
+    "name": "Анжелика",
+    "grade": "8 класс",
+    "direction": "Совет Первых",
+    "role": "Председатель",
+    "bio": "Координация работы первичного отделения, план мероприятий и лидерство команды.",
+    "isLeader": true,
+    "photo": "19705.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Каролина",
+    "grade": "8 класс",
+    "direction": "Совет Первых",
+    "role": "Заместитель",
+    "bio": "Помощь в организации событий, поддержка актива и запуск школьных инициатив.",
+    "isLeader": true,
+    "photo": "19707.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Виктория",
+    "grade": "8 класс",
+    "direction": "Совет Первых",
+    "role": "Секретарь",
+    "bio": "Организация, документы, планирование и поддержка команды Совета Первых.",
+    "isLeader": false,
+    "photo": "19711.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Александра",
+    "grade": "10 класс",
+    "direction": "Медиа",
+    "role": "Медиацентр",
+    "bio": "Съёмка репортажей, монтаж клипов и создание живого контента для школы.",
+    "isLeader": false,
+    "photo": "19708.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Ярослав",
+    "grade": "7 класс",
+    "direction": "Спорт",
+    "role": "Руководитель спорта",
+    "bio": "Школьные турниры, спортивные эстафеты и активный образ жизни.",
+    "isLeader": false,
+    "photo": "19709.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Кирилл",
+    "grade": "9 класс",
+    "direction": "Волонтёрство",
+    "role": "Эколог",
+    "bio": "Экопривычки, раздельный сбор отходов и забота о природе посёлка.",
+    "isLeader": false,
+    "photo": "19706.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Варвара",
+    "grade": "9 класс",
+    "direction": "Волонтёрство",
+    "role": "Волонтёр",
+    "bio": "Акция «Поможем хвостикам», сбор корма и поддержка приюта для животных.",
+    "isLeader": false,
+    "photo": "19710.jpg"
+  },
+  {
+    "id": 8,
+    "name": "Кирилл",
+    "grade": "7 класс",
+    "direction": "Совет Первых",
+    "role": "Глава дипломатии и международных отношений",
+    "bio": "Межклассные переговоры, дипломатические игры и международные инициативы школы.",
+    "isLeader": false,
+    "photo": "dep.jpg"
+  },
+  {
+    "id": 1798355615943,
+    "name": "fsd",
+    "grade": "fds",
+    "direction": "Совет Первых",
+    "role": "sdf",
+    "bio": "dfs",
+    "isLeader": false,
+    "photo": ""
+  }
 ],
+      IDEAS: [],
       PARTICIPANT_DIRECTIONS: ["Все", "Совет Первых", "Медиа", "Спорт", "Волонтёрство"]
     };
     const BUILD_TAG = "2026-12-26-ideas-v5";
@@ -1955,6 +1966,4 @@
     } catch (err) {
       console.error("Initialization error:", err);
     }
-  </script>
-</body>
-</html>
+  </script></body></html>
